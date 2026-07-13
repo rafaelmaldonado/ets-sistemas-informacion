@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glosario UML — Hoja de repaso</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio">
+  <div class="contenedor">
+    <h1>Glosario UML</h1>
+    <p>Hoja de repaso rápido · imprime esta página antes del examen</p>
+  </div>
+</header>
+
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · Glosario UML</p>
+
+  <p>UML (<em>Unified Modeling Language</em>) tiene <strong>dos familias</strong> de diagramas:
+  <strong>estructurales</strong> (cómo está hecho el sistema) y <strong>de comportamiento</strong>
+  (cómo se comporta en el tiempo).</p>
+
+  <h2>Los 9 diagramas del temario</h2>
+  <table>
+    <tr><th>Diagrama</th><th>Familia</th><th>Responde a…</th></tr>
+    <tr><td>Casos de uso</td><td>Comportamiento</td><td>¿Quién hace qué con el sistema?</td></tr>
+    <tr><td>Clases</td><td>Estructural</td><td>¿Qué tipos de objetos hay y cómo se relacionan?</td></tr>
+    <tr><td>Objetos</td><td>Estructural</td><td>¿Cómo se ven las clases en un instante concreto?</td></tr>
+    <tr><td>Secuencia</td><td>Comportamiento</td><td>¿En qué orden se mandan los mensajes en el tiempo?</td></tr>
+    <tr><td>Actividades</td><td>Comportamiento</td><td>¿Cuál es el flujo de trabajo / pasos?</td></tr>
+    <tr><td>Estados</td><td>Comportamiento</td><td>¿Por qué estados pasa un objeto?</td></tr>
+    <tr><td>Componentes</td><td>Estructural</td><td>¿En qué módulos/piezas de software se divide?</td></tr>
+    <tr><td>Despliegue</td><td>Estructural</td><td>¿En qué hardware/nodos corre el software?</td></tr>
+    <tr><td>Colaboración / Comunicación</td><td>Comportamiento</td><td>¿Qué objetos colaboran y con qué mensajes?</td></tr>
+  </table>
+
+  <h2>Términos clave (Casos de uso)</h2>
+  <table>
+    <tr><th>Término</th><th>Definición corta</th></tr>
+    <tr><td><strong>Actor</strong></td><td>Rol externo (persona/sistema) que interactúa con el sistema. Se dibuja fuera de la caja.</td></tr>
+    <tr><td><strong>Caso de uso</strong></td><td>Función completa con valor para un actor. Elipse. Nombre = verbo + sustantivo.</td></tr>
+    <tr><td><strong>Actor primario</strong></td><td>Inicia el caso de uso (busca un objetivo).</td></tr>
+    <tr><td><strong>Actor secundario</strong></td><td>Apoya al sistema (ej. otro sistema, el banco).</td></tr>
+    <tr><td><strong>&laquo;include&raquo;</strong></td><td>El caso base SIEMPRE usa otro caso. Flecha punteada al incluido.</td></tr>
+    <tr><td><strong>&laquo;extend&raquo;</strong></td><td>Comportamiento OPCIONAL/condicional. Flecha punteada al caso base.</td></tr>
+    <tr><td><strong>Generalización</strong></td><td>Un actor/caso hereda de otro (flecha con triángulo hueco).</td></tr>
+    <tr><td><strong>Límite del sistema</strong></td><td>Rectángulo que separa lo interno (casos) de lo externo (actores).</td></tr>
+  </table>
+
+  <div class="nota"><strong>Regla de oro para el examen:</strong> Casos de uso = <em>qué</em>.
+    Clases = <em>estructura</em>. Secuencia = <em>tiempo/orden</em>. Estados = <em>ciclo de vida de un objeto</em>.
+    Despliegue = <em>hardware</em>. Componentes = <em>módulos de software</em>.</div>
+
+  <h2>Términos clave (Clases)</h2>
+  <table>
+    <tr><th>Término</th><th>Definición corta</th></tr>
+    <tr><td><strong>Clase</strong></td><td>Plantilla de objetos: nombre + atributos + métodos (3 compartimentos).</td></tr>
+    <tr><td><strong>Atributo</strong></td><td>Dato de la clase. Suele ser privado <code>-</code>.</td></tr>
+    <tr><td><strong>Método / operación</strong></td><td>Comportamiento de la clase. Suele ser público <code>+</code>.</td></tr>
+    <tr><td><strong>Visibilidad</strong></td><td><code>+</code> público · <code>-</code> privado · <code>#</code> protegido.</td></tr>
+    <tr><td><strong>Encapsulamiento</strong></td><td>Ocultar datos (privados) y accederlos por métodos (públicos).</td></tr>
+    <tr><td><strong>Asociación</strong></td><td>Línea simple: dos clases se conocen/usan.</td></tr>
+    <tr><td><strong>Herencia</strong></td><td>«es-un». Triángulo hueco hacia la clase padre.</td></tr>
+    <tr><td><strong>Agregación</strong></td><td>«tiene-un» débil. Rombo hueco. La parte vive sin el todo.</td></tr>
+    <tr><td><strong>Composición</strong></td><td>«parte-de» fuerte. Rombo lleno. Sin el todo no hay partes.</td></tr>
+    <tr><td><strong>Multiplicidad</strong></td><td><code>1</code>, <code>0..1</code>, <code>*</code>, <code>1..*</code>: cuántos objetos participan.</td></tr>
+  </table>
+
+  <p class="migaja"><a href="../index.html">← Índice</a> ·
+    <a href="../lessons/0001-uml-casos-de-uso.html">Lección 1: Casos de Uso</a> ·
+    <a href="../lessons/0002-uml-clases.html">Lección 2: Clases →</a></p>
+</main>
+
+<footer class="sitio">Glosario UML</footer>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UML · Diagrama de Clases — Lección 2</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio">
+  <div class="contenedor">
+    <h1>Diagrama de Clases</h1>
+    <p>UML · Lección 2 — el corazón del modelado orientado a objetos</p>
+  </div>
+</header>
+
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · UML · Clases ·
+    <a href="../reference/glosario-uml.html">Glosario UML</a></p>
+
+  <p>Si el <a href="0001-uml-casos-de-uso.html">diagrama de casos de uso</a> dice
+  <em>qué</em> hace el sistema, el <strong>diagrama de clases</strong> dice de <em>qué está
+  hecho</em>: las plantillas (clases) de los objetos, sus datos y sus comportamientos, y
+  cómo se conectan entre sí. Es un diagrama <strong>estructural</strong> y es la base directa
+  del modelo Entidad-Relación que verás en Bases de Datos.</p>
+
+  <h2>Anatomía de una clase</h2>
+  <p>Una clase se dibuja como un rectángulo dividido en <strong>tres compartimentos</strong>:</p>
+  <figure>
+    <svg viewBox="0 0 260 210" role="img" aria-label="Estructura de una clase con tres compartimentos">
+      <style>
+        .box{fill:#fff;stroke:#6f1d46;stroke-width:2}
+        .div{stroke:#6f1d46;stroke-width:1.2}
+        .n{font-family:system-ui,sans-serif;font-size:14px;fill:#2b2b2b;text-anchor:middle;font-weight:bold}
+        .m{font-family:Consolas,monospace;font-size:12px;fill:#2b2b2b}
+      </style>
+      <rect x="30" y="15" width="200" height="180" rx="4" class="box"/>
+      <line x1="30" y1="50"  x2="230" y2="50"  class="div"/>
+      <line x1="30" y1="120" x2="230" y2="120" class="div"/>
+      <text x="130" y="38" class="n">Cuenta</text>
+      <text x="42" y="72"  class="m">- numero: String</text>
+      <text x="42" y="92"  class="m">- saldo: double</text>
+      <text x="42" y="110" class="m">- titular: String</text>
+      <text x="42" y="142" class="m">+ depositar(m: double)</text>
+      <text x="42" y="162" class="m">+ retirar(m: double)</text>
+      <text x="42" y="182" class="m">+ consultarSaldo(): double</text>
+    </svg>
+    <figcaption>Arriba el <strong>nombre</strong>, en medio los <strong>atributos</strong> (datos),
+      abajo los <strong>métodos</strong> (comportamiento).</figcaption>
+  </figure>
+
+  <h2>Visibilidad (los símbolos + − #)</h2>
+  <table>
+    <tr><th>Símbolo</th><th>Visibilidad</th><th>Quién puede acceder</th></tr>
+    <tr><td><code>+</code></td><td>Público (public)</td><td>Cualquiera.</td></tr>
+    <tr><td><code>-</code></td><td>Privado (private)</td><td>Solo la propia clase.</td></tr>
+    <tr><td><code>#</code></td><td>Protegido (protected)</td><td>La clase y sus subclases (herederas).</td></tr>
+  </table>
+  <div class="nota">Los atributos suelen ir <code>-</code> (privados) y los métodos <code>+</code> (públicos).
+    A esto se le llama <strong>encapsulamiento</strong>: se protegen los datos y se accede a ellos por métodos.</div>
+
+  <h2>Relaciones entre clases</h2>
+  <p>Aquí es donde el examen suele poner trampas. Estas son las cuatro que debes distinguir:</p>
+  <figure>
+    <svg viewBox="0 0 620 250" role="img" aria-label="Tipos de relaciones entre clases">
+      <style>
+        .cl{fill:#fff;stroke:#6f1d46;stroke-width:2}
+        .cn{font-family:system-ui,sans-serif;font-size:12px;fill:#2b2b2b;text-anchor:middle;font-weight:bold}
+        .ln{stroke:#2b2b2b;stroke-width:1.6;fill:none}
+        .lb{font-family:system-ui,sans-serif;font-size:11px;fill:#6b6b6b;text-anchor:middle}
+      </style>
+      <!-- Asociación -->
+      <rect x="20" y="20" width="90" height="34" class="cl"/><text x="65" y="42" class="cn">Profesor</text>
+      <rect x="180" y="20" width="90" height="34" class="cl"/><text x="225" y="42" class="cn">Curso</text>
+      <line x1="110" y1="37" x2="180" y2="37" class="ln"/>
+      <text x="145" y="15" class="lb">imparte</text>
+      <text x="145" y="70" class="lb">Asociación</text>
+
+      <!-- Herencia -->
+      <rect x="360" y="20" width="90" height="34" class="cl"/><text x="405" y="42" class="cn">Animal</text>
+      <rect x="360" y="110" width="90" height="34" class="cl"/><text x="405" y="132" class="cn">Perro</text>
+      <line x1="405" y1="110" x2="405" y2="66" class="ln"/>
+      <polygon points="405,54 397,66 413,66" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+      <text x="500" y="90" class="lb">Herencia (es-un)</text>
+
+      <!-- Agregación -->
+      <rect x="20" y="150" width="90" height="34" class="cl"/><text x="65" y="172" class="cn">Equipo</text>
+      <rect x="200" y="150" width="90" height="34" class="cl"/><text x="245" y="172" class="cn">Jugador</text>
+      <line x1="110" y1="167" x2="200" y2="167" class="ln"/>
+      <polygon points="110,167 122,160 134,167 122,174" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+      <text x="155" y="200" class="lb">Agregación (tiene-un, rombo hueco)</text>
+
+      <!-- Composición -->
+      <rect x="360" y="180" width="90" height="34" class="cl"/><text x="405" y="202" class="cn">Casa</text>
+      <rect x="520" y="180" width="90" height="34" class="cl"/><text x="565" y="202" class="cn">Cuarto</text>
+      <line x1="450" y1="197" x2="520" y2="197" class="ln"/>
+      <polygon points="450,197 462,190 474,197 462,204" fill="#2b2b2b"/>
+      <text x="485" y="235" class="lb">Composición (parte-de, rombo lleno)</text>
+    </svg>
+    <figcaption>Asociación (línea simple) · Herencia (triángulo hueco) ·
+      Agregación (rombo hueco) · Composición (rombo lleno).</figcaption>
+  </figure>
+
+  <table>
+    <tr><th>Relación</th><th>Símbolo</th><th>Idea clave</th></tr>
+    <tr><td><strong>Asociación</strong></td><td>Línea simple</td><td>Se conocen/usan. «Profesor imparte Curso».</td></tr>
+    <tr><td><strong>Herencia</strong></td><td>Triángulo hueco</td><td>«es-un». «Perro es-un Animal». Apunta a la clase padre.</td></tr>
+    <tr><td><strong>Agregación</strong></td><td>Rombo hueco</td><td>«tiene-un» débil: la parte vive sin el todo. Jugador sigue existiendo sin el Equipo.</td></tr>
+    <tr><td><strong>Composición</strong></td><td>Rombo lleno</td><td>«parte-de» fuerte: si se destruye el todo, mueren las partes. Sin Casa no hay Cuarto.</td></tr>
+  </table>
+
+  <h2>Multiplicidad (cardinalidad)</h2>
+  <p>En los extremos de una asociación se escribe <strong>cuántos</strong> objetos participan:</p>
+  <table>
+    <tr><th>Notación</th><th>Significado</th></tr>
+    <tr><td><code>1</code></td><td>Exactamente uno</td></tr>
+    <tr><td><code>0..1</code></td><td>Cero o uno (opcional)</td></tr>
+    <tr><td><code>*</code> o <code>0..*</code></td><td>Cero o muchos</td></tr>
+    <tr><td><code>1..*</code></td><td>Uno o muchos (al menos uno)</td></tr>
+  </table>
+  <div class="nota"><strong>Ejemplo:</strong> «Un <code>Equipo</code> <code>1</code> tiene
+    <code>1..*</code> <code>Jugador</code>» = un equipo tiene al menos un jugador, y cada jugador
+    pertenece a un solo equipo.</div>
+
+  <h2>Comprueba lo que aprendiste</h2>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">En una clase UML, ¿qué va en el compartimento del medio?</p>
+    <button>Los métodos u operaciones definidos</button>
+    <button>El nombre completo de la clase</button>
+    <button>Los atributos o datos internos</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="0">
+    <p class="preg">«Sin la Casa no existe el Cuarto». ¿Qué relación describe esto?</p>
+    <button>Composición con su rombo relleno</button>
+    <button>Agregación con su rombo hueco</button>
+    <button>Asociación con una línea simple</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="1">
+    <p class="preg">El símbolo <code>-</code> antes de un atributo indica visibilidad…</p>
+    <button>Pública, la ve todo el mundo</button>
+    <button>Privada, solo su propia clase</button>
+    <button>Protegida, la clase e hijas</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">La multiplicidad <code>1..*</code> en un extremo significa…</p>
+    <button>Cero o como máximo uno solo</button>
+    <button>Exactamente un objeto y nada más</button>
+    <button>Al menos uno, posiblemente muchos</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="fuente">
+    <strong>Fuente recomendada:</strong>
+    <a href="https://www.uml-diagrams.org/class-diagrams-overview.html" target="_blank" rel="noopener">
+    uml-diagrams.org — Class Diagrams Overview</a> (estándar UML, en inglés).
+    En español, busca «Diagrama de Clases UML» de <em>Píldoras Informáticas</em> o
+    <em>EDteam</em> en YouTube.
+  </div>
+
+  <div class="nota">📌 <strong>¿Dudas, Gael?</strong> La confusión clásica es agregación vs.
+  composición</div>
+
+  <p class="migaja"><a href="0001-uml-casos-de-uso.html">← Lección 1: Casos de Uso</a> ·
+    <a href="../index.html">Índice</a> ·
+    <a href="../reference/glosario-uml.html">Glosario UML →</a></p>
+</main>
+
+<footer class="sitio">Lección 2 · UML — Diagrama de Clases</footer>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
