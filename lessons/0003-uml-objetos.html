@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UML · Diagrama de Objetos — Lección 3</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio">
+  <div class="contenedor">
+    <h1>Diagrama de Objetos</h1>
+    <p>UML · Lección 3 — la foto del sistema en un instante</p>
+  </div>
+</header>
+
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · UML · Objetos ·
+    <a href="../reference/glosario-uml.html">Glosario UML</a></p>
+
+  <p>El <a href="0002-uml-clases.html">diagrama de clases</a> es la <strong>plantilla</strong>:
+  dice que existe una clase <code>Cuenta</code> con un saldo. El <strong>diagrama de objetos</strong>
+  es una <strong>foto</strong> tomada en un momento concreto: muestra <em>instancias</em> reales de
+  esas clases con <strong>valores puestos</strong> — la cuenta de Gael con saldo $1500. Mismo
+  vocabulario que Clases, así que esta lección es corta: si dominas Clases, ya casi lo tienes.</p>
+
+  <div class="nota"><strong>Idea central:</strong> Clase = molde · Objeto = galleta hecha con ese molde.
+    El diagrama de objetos dibuja galletas concretas, no el molde.</div>
+
+  <h2>Clase vs. Objeto, lado a lado</h2>
+  <figure>
+    <svg viewBox="0 0 620 200" role="img" aria-label="Comparación entre una clase y dos de sus objetos">
+      <style>
+        .box{fill:#fff;stroke:#6f1d46;stroke-width:2}
+        .obj{fill:#fbeef4;stroke:#6f1d46;stroke-width:2}
+        .div{stroke:#6f1d46;stroke-width:1.2}
+        .n{font-family:system-ui,sans-serif;font-size:13px;fill:#2b2b2b;text-anchor:middle;font-weight:bold}
+        .u{font-family:system-ui,sans-serif;font-size:13px;fill:#2b2b2b;text-anchor:middle;font-weight:bold;text-decoration:underline}
+        .m{font-family:Consolas,monospace;font-size:12px;fill:#2b2b2b}
+        .lb{font-family:system-ui,sans-serif;font-size:11px;fill:#6b6b6b;text-anchor:middle}
+      </style>
+      <!-- Clase -->
+      <rect x="20" y="30" width="170" height="120" rx="4" class="box"/>
+      <line x1="20" y1="60" x2="190" y2="60" class="div"/>
+      <text x="105" y="50" class="n">Cuenta</text>
+      <text x="30" y="82" class="m">- numero: String</text>
+      <text x="30" y="102" class="m">- saldo: double</text>
+      <text x="30" y="122" class="m">- titular: String</text>
+      <text x="105" y="175" class="lb">CLASE (la plantilla)</text>
+
+      <!-- Objeto 1 -->
+      <rect x="300" y="20" width="200" height="90" rx="4" class="obj"/>
+      <line x1="300" y1="50" x2="500" y2="50" class="div"/>
+      <text x="400" y="40" class="u">cuentaGael : Cuenta</text>
+      <text x="310" y="72" class="m">numero = "0012"</text>
+      <text x="310" y="92" class="m">saldo = 1500.0</text>
+
+      <!-- Objeto 2 -->
+      <rect x="300" y="120" width="200" height="70" rx="4" class="obj"/>
+      <line x1="300" y1="150" x2="500" y2="150" class="div"/>
+      <text x="400" y="140" class="u">cuentaTio : Cuenta</text>
+      <text x="310" y="172" class="m">saldo = 8200.0</text>
+      <text x="560" y="105" class="lb">OBJETOS</text>
+      <text x="560" y="120" class="lb">(instancias)</text>
+    </svg>
+    <figcaption>Una sola clase <code>Cuenta</code> puede tener muchos objetos, cada uno con
+      <strong>sus propios valores</strong>.</figcaption>
+  </figure>
+
+  <h2>Las tres reglas de notación</h2>
+  <table>
+    <tr><th>Regla</th><th>Cómo se ve</th></tr>
+    <tr><td>El nombre va <strong>subrayado</strong></td><td><code><u>nombreObjeto : Clase</u></code></td></tr>
+    <tr><td>Formato del título</td><td><code>objeto : Clase</code> (los dos con dos puntos). Puedes omitir el nombre: <code>: Cuenta</code> (objeto anónimo)</td></tr>
+    <tr><td>Atributos <strong>con valor</strong></td><td><code>saldo = 1500.0</code> — no <code>saldo: double</code></td></tr>
+  </table>
+  <div class="nota">Dos diferencias clave con el diagrama de clases: (1) el nombre va
+    <strong>subrayado</strong>, y (2) <strong>no hay compartimento de métodos</strong> — un objeto
+    guarda datos, no comportamiento. Los atributos llevan <em>valor</em>, no tipo.</div>
+
+  <h2>Enlaces (links) entre objetos</h2>
+  <p>Donde el diagrama de clases dibuja una <strong>asociación</strong> (línea con multiplicidad
+  <code>1..*</code>), el diagrama de objetos dibuja un <strong>enlace concreto</strong>: una línea
+  simple entre dos objetos que de verdad están conectados en ese instante. Sin rombos, sin
+  multiplicidad — ya son objetos específicos.</p>
+  <figure>
+    <svg viewBox="0 0 520 120" role="img" aria-label="Enlace entre dos objetos concretos">
+      <style>
+        .obj{fill:#fbeef4;stroke:#6f1d46;stroke-width:2}
+        .u{font-family:system-ui,sans-serif;font-size:12px;fill:#2b2b2b;text-anchor:middle;font-weight:bold;text-decoration:underline}
+        .m{font-family:Consolas,monospace;font-size:11px;fill:#2b2b2b}
+        .ln{stroke:#2b2b2b;stroke-width:1.6}
+        .lb{font-family:system-ui,sans-serif;font-size:11px;fill:#6b6b6b;text-anchor:middle}
+      </style>
+      <rect x="20" y="30" width="180" height="60" rx="4" class="obj"/>
+      <line x1="20" y1="58" x2="200" y2="58" class="ln" stroke="#6f1d46" stroke-width="1.2"/>
+      <text x="110" y="50" class="u">equipoPumas : Equipo</text>
+      <text x="30" y="80" class="m">nombre = "Pumas"</text>
+
+      <rect x="320" y="30" width="180" height="60" rx="4" class="obj"/>
+      <line x1="320" y1="58" x2="500" y2="58" class="ln" stroke="#6f1d46" stroke-width="1.2"/>
+      <text x="410" y="50" class="u">jugador7 : Jugador</text>
+      <text x="330" y="80" class="m">nombre = "López"</text>
+
+      <line x1="200" y1="60" x2="320" y2="60" class="ln"/>
+      <text x="260" y="52" class="lb">enlace</text>
+    </svg>
+    <figcaption>El equipo Pumas está enlazado con el jugador López. Es un caso particular de la
+      asociación «Equipo tiene Jugador» del diagrama de clases.</figcaption>
+  </figure>
+
+  <h2>¿Para qué sirve en el examen?</h2>
+  <ul>
+    <li>Para <strong>validar</strong> un diagrama de clases con un ejemplo real («¿mis clases
+      permiten representar esta situación?»).</li>
+    <li>Para explicar un <strong>escenario concreto</strong> antes de un diagrama de secuencia.</li>
+    <li>Regla mnemotécnica: <em>Clases = tipos · Objetos = ejemplos con valores subrayados</em>.</li>
+  </ul>
+
+  <h2>Comprueba lo que aprendiste</h2>
+
+  <div class="quiz" data-correcta="1">
+    <p class="preg">¿Qué diferencia visual clave tiene el nombre de un objeto?</p>
+    <button>Va escrito todo en mayúsculas fijas</button>
+    <button>Va subrayado con formato objeto:Clase</button>
+    <button>Va dentro de una elipse ovalada</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">En un diagrama de objetos, los atributos se muestran…</p>
+    <button>Con su tipo, así saldo:double aquí</button>
+    <button>Solo el nombre, nunca con el dato</button>
+    <button>Con un valor puesto, así saldo=1500</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="0">
+    <p class="preg">¿Qué compartimento NO aparece en un objeto?</p>
+    <button>El de los métodos u operaciones</button>
+    <button>El del nombre subrayado arriba</button>
+    <button>El de los atributos con valores</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">La conexión concreta entre dos objetos se llama…</p>
+    <button>Herencia entre las dos instancias</button>
+    <button>Composición con su rombo relleno</button>
+    <button>Enlace, un caso de la asociación</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="fuente">
+    <strong>Fuente recomendada:</strong>
+    <a href="https://www.uml-diagrams.org/class-diagrams-overview.html#object-diagram" target="_blank" rel="noopener">
+    uml-diagrams.org — Object Diagrams</a> (estándar UML, en inglés).
+    En español, busca «Diagrama de Objetos UML» de <em>EDteam</em> o <em>Píldoras Informáticas</em> en YouTube.
+  </div>
+
+  <div class="nota">📌 <strong>¿Dudas, Gael?</strong> Pregúntame lo que no quede claro — soy tu
+    profe. La trampa típica: confundir el diagrama de objetos con el de clases. Recuerda:
+    <em>objeto = subrayado + valores + sin métodos</em>.</div>
+
+  <p class="migaja"><a href="0002-uml-clases.html">← Lección 2: Clases</a> ·
+    <a href="../index.html">Índice</a> ·
+    <a href="../reference/glosario-uml.html">Glosario UML →</a></p>
+</main>
+
+<footer class="sitio">Lección 3 · UML — Diagrama de Objetos</footer>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UML · Diagrama de Secuencia — Lección 4</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio">
+  <div class="contenedor">
+    <h1>Diagrama de Secuencia</h1>
+    <p>UML · Lección 4 — quién le manda qué mensaje a quién, y en qué orden</p>
+  </div>
+</header>
+
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · UML · Secuencia ·
+    <a href="../reference/glosario-uml.html">Glosario UML</a></p>
+
+  <p>Ya sabes qué <em>objetos</em> existen (<a href="0003-uml-objetos.html">Lección 3</a>). El
+  <strong>diagrama de secuencia</strong> cuenta la <em>historia en el tiempo</em>: los mensajes que
+  esos objetos se mandan, uno tras otro, para llevar a cabo <strong>un escenario concreto</strong>
+  (normalmente el de un caso de uso). Es un diagrama de <strong>comportamiento</strong> y tiene mucho
+  peso en el examen.</p>
+
+  <div class="nota"><strong>Idea central:</strong> el <strong>tiempo baja</strong>. Lo que está más
+    arriba pasa primero; lo de abajo, después. Los objetos se ponen en fila arriba y de cada uno
+    cuelga una línea vertical (su <em>línea de vida</em>).</div>
+
+  <h2>Las piezas del diagrama</h2>
+  <figure>
+    <svg viewBox="0 0 560 380" role="img" aria-label="Diagrama de secuencia de inicio de sesión">
+      <style>
+        .obj{fill:#fbeef4;stroke:#6f1d46;stroke-width:2}
+        .u{font-family:system-ui,sans-serif;font-size:12px;fill:#2b2b2b;text-anchor:middle;font-weight:bold;text-decoration:underline}
+        .life{stroke:#9a9a9a;stroke-width:1.4;stroke-dasharray:5 4}
+        .act{fill:#f4d7e4;stroke:#6f1d46;stroke-width:1.4}
+        .msg{stroke:#2b2b2b;stroke-width:1.6;fill:none;marker-end:url(#arrow)}
+        .ret{stroke:#2b2b2b;stroke-width:1.2;fill:none;stroke-dasharray:5 3;marker-end:url(#arrowo)}
+        .t{font-family:Consolas,monospace;font-size:11px;fill:#2b2b2b}
+        .lb{font-family:system-ui,sans-serif;font-size:11px;fill:#6b6b6b}
+      </style>
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L8,3 L0,6 Z" fill="#2b2b2b"/></marker>
+        <marker id="arrowo" markerWidth="12" markerHeight="10" refX="9" refY="3" orient="auto">
+          <path d="M0,0 L9,3 L0,6" fill="none" stroke="#2b2b2b" stroke-width="1.2"/></marker>
+      </defs>
+
+      <!-- Cabezas de objeto -->
+      <rect x="20"  y="15" width="120" height="34" class="obj"/><text x="80"  y="37" class="u">: Usuario</text>
+      <rect x="230" y="15" width="120" height="34" class="obj"/><text x="290" y="37" class="u">: PáginaLogin</text>
+      <rect x="430" y="15" width="120" height="34" class="obj"/><text x="490" y="37" class="u">: Autenticador</text>
+
+      <!-- Líneas de vida -->
+      <line x1="80"  y1="49" x2="80"  y2="360" class="life"/>
+      <line x1="290" y1="49" x2="290" y2="360" class="life"/>
+      <line x1="490" y1="49" x2="490" y2="360" class="life"/>
+
+      <!-- Barras de activación -->
+      <rect x="284" y="80"  width="12" height="230" class="act"/>
+      <rect x="484" y="130" width="12" height="90"  class="act"/>
+
+      <!-- Mensajes -->
+      <line x1="80"  y1="80"  x2="284" y2="80"  class="msg"/>
+      <text x="95"  y="74"  class="t">ingresar(usr, pass)</text>
+
+      <line x1="296" y1="130" x2="484" y2="130" class="msg"/>
+      <text x="305" y="124" class="t">verificar(usr, pass)</text>
+
+      <line x1="484" y1="220" x2="296" y2="220" class="ret"/>
+      <text x="315" y="214" class="lb">return true (retorno)</text>
+
+      <line x1="284" y1="300" x2="80"  y2="300" class="ret"/>
+      <text x="95"  y="294" class="lb">mostrar "Bienvenido"</text>
+
+      <text x="20" y="345" class="lb">↓ el tiempo avanza hacia abajo</text>
+    </svg>
+    <figcaption>Escenario «iniciar sesión»: el <strong>Usuario</strong> pide entrar, la
+      <strong>PáginaLogin</strong> le pregunta al <strong>Autenticador</strong>, y la respuesta
+      sube de regreso.</figcaption>
+  </figure>
+
+  <h2>Vocabulario (5 piezas que debes nombrar)</h2>
+  <table>
+    <tr><th>Pieza</th><th>Cómo se ve</th><th>Qué es</th></tr>
+    <tr><td><strong>Objeto / participante</strong></td><td>Caja subrayada arriba</td><td>Quién participa (igual que en el diagrama de objetos).</td></tr>
+    <tr><td><strong>Línea de vida</strong></td><td>Línea punteada vertical</td><td>La existencia del objeto a lo largo del tiempo.</td></tr>
+    <tr><td><strong>Barra de activación</strong></td><td>Rectángulo delgado sobre la línea</td><td>El objeto está <em>ocupado</em> ejecutando algo.</td></tr>
+    <tr><td><strong>Mensaje</strong></td><td>Flecha llena →</td><td>Una llamada de un objeto a otro (normalmente un método).</td></tr>
+    <tr><td><strong>Retorno</strong></td><td>Flecha punteada ⇠</td><td>La respuesta que regresa. Opcional dibujarla.</td></tr>
+  </table>
+
+  <h2>Tipos de mensaje</h2>
+  <table>
+    <tr><th>Mensaje</th><th>Flecha</th><th>Significado</th></tr>
+    <tr><td><strong>Síncrono</strong></td><td>Punta llena (rellena) →</td><td>El emisor <em>espera</em> la respuesta antes de seguir. Es el caso normal.</td></tr>
+    <tr><td><strong>Asíncrono</strong></td><td>Punta abierta (líneas) ↦</td><td>El emisor <em>no espera</em>; sigue trabajando.</td></tr>
+    <tr><td><strong>Retorno</strong></td><td>Flecha punteada ⇠</td><td>La respuesta de vuelta al que llamó.</td></tr>
+    <tr><td><strong>Auto-mensaje</strong></td><td>Flecha que sale y vuelve al mismo objeto</td><td>El objeto se llama a sí mismo (un método interno).</td></tr>
+  </table>
+
+  <div class="nota"><strong>Conexión con lo anterior:</strong> los mensajes que ves aquí son los
+    <strong>métodos</strong> que definiste en el <a href="0002-uml-clases.html">diagrama de clases</a>.
+    Si <code>Autenticador</code> recibe <code>verificar()</code>, esa operación debe existir en su clase.
+    Secuencia y Clases se validan mutuamente.</div>
+
+  <h2>Cómo leerlo (y dibujarlo) en 4 pasos</h2>
+  <ul>
+    <li><strong>1.</strong> Pon arriba, en fila, los objetos que participan.</li>
+    <li><strong>2.</strong> Empieza por el actor/objeto que <em>dispara</em> el escenario (arriba-izquierda).</li>
+    <li><strong>3.</strong> Baja mensaje por mensaje, en el orden real del tiempo.</li>
+    <li><strong>4.</strong> Marca la barra de activación mientras un objeto está ocupado; dibuja el retorno si aclara.</li>
+  </ul>
+
+  <h2>Comprueba lo que aprendiste</h2>
+
+  <div class="quiz" data-correcta="1">
+    <p class="preg">En un diagrama de secuencia, ¿qué representa el eje vertical?</p>
+    <button>La jerarquía de herencia de clases</button>
+    <button>El paso del tiempo, hacia abajo</button>
+    <button>La cantidad de objetos que existen</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">La línea punteada vertical bajo un objeto se llama…</p>
+    <button>Barra de activación del objeto</button>
+    <button>Enlace entre dos participantes</button>
+    <button>Línea de vida del objeto ahí</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="0">
+    <p class="preg">Una flecha con punta rellena (llena) indica un mensaje…</p>
+    <button>Síncrono, el emisor sí espera</button>
+    <button>Asíncrono, el emisor no espera</button>
+    <button>De retorno, la respuesta regresa</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">Los mensajes que un objeto puede recibir corresponden a sus…</p>
+    <button>Atributos privados con guion menos</button>
+    <button>Enlaces con los demás objetos ahí</button>
+    <button>Métodos definidos en su clase base</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="fuente">
+    <strong>Fuente recomendada:</strong>
+    <a href="https://www.uml-diagrams.org/sequence-diagrams.html" target="_blank" rel="noopener">
+    uml-diagrams.org — Sequence Diagrams</a> (estándar UML, en inglés).
+    En español, busca «Diagrama de Secuencia UML» de <em>EDteam</em> o <em>Píldoras Informáticas</em> en YouTube.
+  </div>
+
+  <div class="nota">📌 <strong>¿Dudas, Gael?</strong> Pregúntame lo que no quede claro — soy tu profe.
+    Truco de examen: no confundas <em>síncrono</em> (punta llena, espera) con <em>asíncrono</em>
+    (punta abierta, no espera), ni <em>línea de vida</em> (punteada) con <em>barra de activación</em>
+    (rectángulo).</div>
+
+  <p class="migaja"><a href="0003-uml-objetos.html">← Lección 3: Objetos</a> ·
+    <a href="../index.html">Índice</a> ·
+    <a href="../reference/glosario-uml.html">Glosario UML →</a></p>
+</main>
+
+<footer class="sitio">Lección 4 · UML — Diagrama de Secuencia</footer>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

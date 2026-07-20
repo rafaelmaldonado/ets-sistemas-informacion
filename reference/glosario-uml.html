@@ -67,9 +67,33 @@
     <tr><td><strong>Multiplicidad</strong></td><td><code>1</code>, <code>0..1</code>, <code>*</code>, <code>1..*</code>: cuántos objetos participan.</td></tr>
   </table>
 
+  <h2>Términos clave (Objetos)</h2>
+  <table>
+    <tr><th>Término</th><th>Definición corta</th></tr>
+    <tr><td><strong>Objeto / instancia</strong></td><td>Ejemplar concreto de una clase, con valores. Título <strong>subrayado</strong>: <code>objeto : Clase</code>.</td></tr>
+    <tr><td><strong>Objeto anónimo</strong></td><td>Sin nombre: <code>: Cuenta</code>. Válido cuando no importa cuál instancia.</td></tr>
+    <tr><td><strong>Valor de atributo</strong></td><td>En objetos se pone el dato (<code>saldo = 1500</code>), no el tipo. Sin compartimento de métodos.</td></tr>
+    <tr><td><strong>Enlace (link)</strong></td><td>Línea entre dos objetos concretos. Es la instancia de una asociación; sin rombos ni multiplicidad.</td></tr>
+  </table>
+
+  <h2>Términos clave (Secuencia)</h2>
+  <table>
+    <tr><th>Término</th><th>Definición corta</th></tr>
+    <tr><td><strong>Línea de vida</strong></td><td>Línea punteada vertical bajo un objeto: su existencia en el tiempo. El tiempo baja.</td></tr>
+    <tr><td><strong>Barra de activación</strong></td><td>Rectángulo delgado sobre la línea de vida: el objeto está ocupado ejecutando.</td></tr>
+    <tr><td><strong>Mensaje síncrono</strong></td><td>Flecha de punta llena. El emisor espera la respuesta antes de seguir.</td></tr>
+    <tr><td><strong>Mensaje asíncrono</strong></td><td>Flecha de punta abierta. El emisor no espera; sigue trabajando.</td></tr>
+    <tr><td><strong>Retorno</strong></td><td>Flecha punteada de vuelta al que llamó. Opcional dibujarla.</td></tr>
+    <tr><td><strong>Auto-mensaje</strong></td><td>Flecha que sale y regresa al mismo objeto: se llama a sí mismo.</td></tr>
+  </table>
+  <div class="nota"><strong>Puente Clases ↔ Secuencia:</strong> cada mensaje recibido por un objeto
+    debe corresponder a un <em>método</em> de su clase. Se validan mutuamente.</div>
+
   <p class="migaja"><a href="../index.html">← Índice</a> ·
     <a href="../lessons/0001-uml-casos-de-uso.html">Lección 1: Casos de Uso</a> ·
-    <a href="../lessons/0002-uml-clases.html">Lección 2: Clases →</a></p>
+    <a href="../lessons/0002-uml-clases.html">Lección 2: Clases</a> ·
+    <a href="../lessons/0003-uml-objetos.html">Lección 3: Objetos</a> ·
+    <a href="../lessons/0004-uml-secuencia.html">Lección 4: Secuencia →</a></p>
 </main>
 
 <footer class="sitio">Glosario UML</footer>
