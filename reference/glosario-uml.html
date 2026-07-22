@@ -89,11 +89,38 @@
   <div class="nota"><strong>Puente Clases ↔ Secuencia:</strong> cada mensaje recibido por un objeto
     debe corresponder a un <em>método</em> de su clase. Se validan mutuamente.</div>
 
+  <h2>Términos clave (Actividades)</h2>
+  <table>
+    <tr><th>Término</th><th>Definición corta</th></tr>
+    <tr><td><strong>Nodo inicial</strong></td><td>Círculo lleno ●. Dónde arranca el flujo (solo uno).</td></tr>
+    <tr><td><strong>Acción / actividad</strong></td><td>Rectángulo de esquinas redondeadas: un paso que se ejecuta.</td></tr>
+    <tr><td><strong>Flujo</strong></td><td>Flecha que marca el orden de un paso al siguiente.</td></tr>
+    <tr><td><strong>Decisión / fusión</strong></td><td>Rombo ◆: el flujo elige <em>un</em> camino según una condición.</td></tr>
+    <tr><td><strong>Bifurcación / unión (fork/join)</strong></td><td>Barra gruesa ▬: divide en caminos <em>paralelos</em> y luego los sincroniza.</td></tr>
+    <tr><td><strong>Nodo final</strong></td><td>Círculo con borde ◉: dónde termina el flujo.</td></tr>
+  </table>
+  <div class="nota"><strong>Rombo vs. barra:</strong> rombo = «o esto <em>o</em> aquello» (una condición
+    elige un camino); barra = «esto <em>y</em> aquello» (todo pasa en paralelo).</div>
+
+  <h2>Términos clave (Estados)</h2>
+  <table>
+    <tr><th>Término</th><th>Definición corta</th></tr>
+    <tr><td><strong>Estado</strong></td><td>Rectángulo redondeado: una situación en que está el objeto (ej. <em>Pagado</em>).</td></tr>
+    <tr><td><strong>Transición</strong></td><td>Flecha entre dos estados: el salto de uno a otro.</td></tr>
+    <tr><td><strong>Evento / disparador</strong></td><td>Etiqueta sobre la flecha: lo que <em>provoca</em> la transición.</td></tr>
+    <tr><td><strong>Estado inicial</strong></td><td>Círculo lleno ●: dónde empieza la vida del objeto.</td></tr>
+    <tr><td><strong>Estado final</strong></td><td>Círculo con borde ◉: fin del ciclo de vida.</td></tr>
+  </table>
+  <div class="nota"><strong>Estados vs. Actividades:</strong> Estados = ciclo de vida de <em>un objeto</em>
+    («¿cómo <em>está</em>?»); Actividades = pasos de <em>un proceso</em> («¿qué <em>hace</em>?»).</div>
+
   <p class="migaja"><a href="../index.html">← Índice</a> ·
-    <a href="../lessons/0001-uml-casos-de-uso.html">Lección 1: Casos de Uso</a> ·
-    <a href="../lessons/0002-uml-clases.html">Lección 2: Clases</a> ·
-    <a href="../lessons/0003-uml-objetos.html">Lección 3: Objetos</a> ·
-    <a href="../lessons/0004-uml-secuencia.html">Lección 4: Secuencia →</a></p>
+    <a href="../lessons/0001-uml-casos-de-uso.html">1: Casos de Uso</a> ·
+    <a href="../lessons/0002-uml-clases.html">2: Clases</a> ·
+    <a href="../lessons/0003-uml-objetos.html">3: Objetos</a> ·
+    <a href="../lessons/0004-uml-secuencia.html">4: Secuencia</a> ·
+    <a href="../lessons/0005-uml-actividades.html">5: Actividades</a> ·
+    <a href="../lessons/0006-uml-estados.html">6: Estados →</a></p>
 </main>
 
 <footer class="sitio">Glosario UML</footer>

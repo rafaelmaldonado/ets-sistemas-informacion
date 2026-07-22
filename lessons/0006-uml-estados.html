@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UML · Diagrama de Estados — Lección 6</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio">
+  <div class="contenedor">
+    <h1>Diagrama de Estados</h1>
+    <p>UML · Lección 6 — el ciclo de vida de UN objeto: por qué estados pasa y qué lo hace cambiar</p>
+  </div>
+</header>
+
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · UML · Estados ·
+    <a href="../reference/glosario-uml.html">Glosario UML</a></p>
+
+  <p>El <a href="0005-uml-actividades.html">diagrama de actividades</a> sigue un <em>proceso</em>. El
+  <strong>diagrama de estados</strong> (o <em>máquina de estados</em>) se enfoca en <strong>un solo
+  objeto</strong> y cuenta su <strong>ciclo de vida</strong>: los <em>estados</em> por los que pasa y
+  los <em>eventos</em> que lo hacen saltar de uno a otro. Es un diagrama de <strong>comportamiento</strong>.</p>
+
+  <div class="nota"><strong>Idea central:</strong> un objeto está en <strong>un estado a la vez</strong>.
+    Un <em>evento</em> (algo que ocurre) dispara una <strong>transición</strong> a otro estado. Pregunta
+    guía: «¿en qué situación está ahora este objeto, y qué lo haría cambiar?»</div>
+
+  <h2>Las piezas del diagrama</h2>
+  <figure>
+    <svg viewBox="0 0 420 300" role="img" aria-label="Diagrama de estados de un pedido">
+      <style>
+        .s6ini{fill:#2b2b2b}
+        .s6fin1{fill:#fff;stroke:#2b2b2b;stroke-width:2}
+        .s6fin2{fill:#2b2b2b}
+        .est{fill:#fbeef4;stroke:#6f1d46;stroke-width:2}
+        .tr{stroke:#2b2b2b;stroke-width:1.6;fill:none;marker-end:url(#s6arrow)}
+        .en{font-family:system-ui,sans-serif;font-size:12px;fill:#2b2b2b;text-anchor:middle;font-weight:bold}
+        .ev{font-family:Consolas,monospace;font-size:10.5px;fill:#6b6b6b}
+      </style>
+      <defs>
+        <marker id="s6arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L8,3 L0,6 Z" fill="#2b2b2b"/></marker>
+      </defs>
+
+      <!-- Nodo inicial -->
+      <circle cx="30" cy="40" r="8" class="s6ini"/>
+      <line x1="38" y1="40" x2="70" y2="40" class="tr"/>
+
+      <!-- Estado: Nuevo -->
+      <rect x="70" y="22" width="90" height="36" rx="10" class="est"/>
+      <text x="115" y="45" class="en">Nuevo</text>
+
+      <!-- transición pagar -->
+      <line x1="160" y1="40" x2="250" y2="40" class="tr"/>
+      <text x="165" y="34" class="ev">pagar()</text>
+
+      <!-- Estado: Pagado -->
+      <rect x="250" y="22" width="90" height="36" rx="10" class="est"/>
+      <text x="295" y="45" class="en">Pagado</text>
+
+      <!-- transición enviar (baja) -->
+      <line x1="295" y1="58" x2="295" y2="135" class="tr"/>
+      <text x="300" y="100" class="ev">enviar()</text>
+
+      <!-- Estado: Enviado -->
+      <rect x="250" y="135" width="90" height="36" rx="10" class="est"/>
+      <text x="295" y="158" class="en">Enviado</text>
+
+      <!-- transición entregar -->
+      <line x1="250" y1="153" x2="160" y2="153" class="tr"/>
+      <text x="165" y="147" class="ev">entregar()</text>
+
+      <!-- Estado: Entregado -->
+      <rect x="70" y="135" width="90" height="36" rx="10" class="est"/>
+      <text x="115" y="158" class="en">Entregado</text>
+
+      <!-- transición a final -->
+      <line x1="115" y1="171" x2="115" y2="235" class="tr"/>
+
+      <!-- Nodo final -->
+      <circle cx="115" cy="248" r="11" class="s6fin1"/>
+      <circle cx="115" cy="248" r="6" class="s6fin2"/>
+
+      <!-- transición cancelar (Nuevo -> final) -->
+      <line x1="115" y1="58" x2="115" y2="105" class="tr" style="marker-end:none"/>
+      <line x1="115" y1="105" x2="30" y2="105" class="tr" style="marker-end:none"/>
+      <line x1="30" y1="105" x2="30" y2="235" class="tr"/>
+      <text x="35" y="90" class="ev">cancelar()</text>
+      <circle cx="30" cy="248" r="11" class="s6fin1"/>
+      <circle cx="30" cy="248" r="6" class="s6fin2"/>
+    </svg>
+    <figcaption>Ciclo de vida de un <strong>Pedido</strong>: nace <em>Nuevo</em>, y según el
+      <strong>evento</strong> (<code>pagar</code>, <code>enviar</code>, <code>entregar</code>,
+      <code>cancelar</code>) transita de estado hasta terminar.</figcaption>
+  </figure>
+
+  <h2>Vocabulario (5 piezas que debes nombrar)</h2>
+  <table>
+    <tr><th>Pieza</th><th>Cómo se ve</th><th>Qué es</th></tr>
+    <tr><td><strong>Estado</strong></td><td>Rectángulo redondeado con nombre</td><td>Una situación en la que está el objeto (ej. <em>Pagado</em>).</td></tr>
+    <tr><td><strong>Transición</strong></td><td>Flecha entre dos estados</td><td>El salto de un estado a otro.</td></tr>
+    <tr><td><strong>Evento / disparador</strong></td><td>Etiqueta sobre la flecha</td><td>Lo que <em>provoca</em> la transición (ej. <code>pagar()</code>).</td></tr>
+    <tr><td><strong>Estado inicial</strong></td><td>Círculo lleno ●</td><td>Dónde empieza la vida del objeto. Solo uno.</td></tr>
+    <tr><td><strong>Estado final</strong></td><td>Círculo con borde ◉</td><td>Fin del ciclo de vida.</td></tr>
+  </table>
+
+  <h2>No lo confundas con Actividades</h2>
+  <table>
+    <tr><th></th><th>Estados</th><th>Actividades</th></tr>
+    <tr><td>Trata de…</td><td><strong>Un objeto</strong> y sus situaciones</td><td>Un <strong>proceso</strong> y sus pasos</td></tr>
+    <tr><td>Las cajas son…</td><td><em>Estados</em> (situaciones)</td><td><em>Acciones</em> (cosas que se hacen)</td></tr>
+    <tr><td>Las flechas llevan…</td><td>Un <em>evento</em> que dispara el cambio</td><td>El simple <em>avance</em> al siguiente paso</td></tr>
+    <tr><td>Pregunta</td><td>¿En qué situación <em>está</em>?</td><td>¿Qué se <em>hace</em> ahora?</td></tr>
+  </table>
+
+  <div class="nota"><strong>Conexión con lo anterior:</strong> los eventos que ves en las transiciones
+    suelen ser <em>métodos</em> del <a href="0002-uml-clases.html">diagrama de clases</a>
+    (<code>pagar()</code>, <code>enviar()</code>). El diagrama de estados muestra <em>en qué orden y bajo
+    qué condiciones</em> tiene sentido llamarlos.</div>
+
+  <h2>Cómo dibujarlo en 4 pasos</h2>
+  <ul>
+    <li><strong>1.</strong> Elige <em>un</em> objeto interesante (Pedido, Cuenta, Reserva…).</li>
+    <li><strong>2.</strong> Nodo inicial (●) → primer estado (ej. <em>Nuevo</em>).</li>
+    <li><strong>3.</strong> Dibuja los demás estados y únelos con flechas; escribe el evento sobre cada flecha.</li>
+    <li><strong>4.</strong> Cierra con el/los estados finales (◉).</li>
+  </ul>
+
+  <h2>Comprueba lo que aprendiste</h2>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">Un diagrama de estados describe principalmente el…</p>
+    <button>Reparto de tareas entre actores</button>
+    <button>Orden de mensajes entre objetos</button>
+    <button>Ciclo de vida de un solo objeto</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="0">
+    <p class="preg">La etiqueta escrita sobre una flecha de transición es el…</p>
+    <button>Evento que dispara ese cambio</button>
+    <button>Nombre del estado de llegada</button>
+    <button>Atributo privado del objeto ahí</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="1">
+    <p class="preg">¿En cuántos estados puede estar un objeto a la vez?</p>
+    <button>En todos los que estén activos</button>
+    <button>En exactamente uno cada vez</button>
+    <button>En dos, entrada y salida</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">La diferencia clave con actividades es que en estados las cajas son…</p>
+    <button>Acciones que el sistema ejecuta</button>
+    <button>Actores externos del sistema</button>
+    <button>Situaciones en que está el objeto</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="fuente">
+    <strong>Fuente recomendada:</strong>
+    <a href="https://www.uml-diagrams.org/state-machine-diagrams.html" target="_blank" rel="noopener">
+    uml-diagrams.org — State Machine Diagrams</a> (estándar UML, en inglés).
+    En español, busca «Diagrama de Estados UML» de <em>EDteam</em> o <em>Píldoras Informáticas</em> en YouTube.
+  </div>
+
+  <div class="nota">📌 <strong>¿Dudas, Gael?</strong> Pregúntame lo que no quede claro — soy tu profe.
+    Truco de examen: <em>estado</em> = una <strong>situación</strong> (Pagado, Enviado); <em>evento</em> =
+    lo que la <strong>dispara</strong> (pagar, enviar). Estados = «¿cómo <em>está</em>?»,
+    Actividades = «¿qué <em>hace</em>?».</div>
+
+  <p class="migaja"><a href="0005-uml-actividades.html">← Lección 5: Actividades</a> ·
+    <a href="../index.html">Índice</a> ·
+    <a href="../reference/glosario-uml.html">Glosario UML →</a></p>
+</main>
+
+<footer class="sitio">Lección 6 · UML — Diagrama de Estados</footer>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

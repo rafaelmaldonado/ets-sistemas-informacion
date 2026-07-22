@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UML · Diagrama de Actividades — Lección 5</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio">
+  <div class="contenedor">
+    <h1>Diagrama de Actividades</h1>
+    <p>UML · Lección 5 — el flujo de trabajo: pasos, decisiones y caminos en paralelo</p>
+  </div>
+</header>
+
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · UML · Actividades ·
+    <a href="../reference/glosario-uml.html">Glosario UML</a></p>
+
+  <p>La <a href="0004-uml-secuencia.html">secuencia</a> muestra <em>quién</em> le manda mensajes a
+  <em>quién</em>. El <strong>diagrama de actividades</strong> muestra otra cosa: el
+  <strong>flujo de trabajo</strong> paso a paso, como un <em>diagrama de flujo mejorado</em>. Sirve
+  para modelar un proceso de negocio o la lógica interna de un caso de uso: qué se hace primero, qué
+  decisiones se toman, y qué pasos pueden ocurrir <strong>al mismo tiempo</strong>. Es un diagrama de
+  <strong>comportamiento</strong>.</p>
+
+  <div class="nota"><strong>Idea central:</strong> el flujo <strong>avanza siguiendo las flechas</strong>,
+    de un nodo inicial (punto lleno) hasta un nodo final. En el camino hay <em>acciones</em>,
+    <em>decisiones</em> (rombos) y a veces <em>bifurcaciones</em> paralelas (barras).</div>
+
+  <h2>Las piezas del diagrama</h2>
+  <figure>
+    <svg viewBox="0 0 360 470" role="img" aria-label="Diagrama de actividades: retirar dinero en cajero">
+      <style>
+        .ini{fill:#2b2b2b}
+        .fin1{fill:#fff;stroke:#2b2b2b;stroke-width:2}
+        .fin2{fill:#2b2b2b}
+        .acc{fill:#fbeef4;stroke:#6f1d46;stroke-width:2}
+        .dec{fill:#f4d7e4;stroke:#6f1d46;stroke-width:2}
+        .barra{fill:#6f1d46}
+        .flu{stroke:#2b2b2b;stroke-width:1.6;fill:none;marker-end:url(#f5arrow)}
+        .tx{font-family:system-ui,sans-serif;font-size:12px;fill:#2b2b2b;text-anchor:middle}
+        .gu{font-family:system-ui,sans-serif;font-size:11px;fill:#6b6b6b}
+      </style>
+      <defs>
+        <marker id="f5arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L8,3 L0,6 Z" fill="#2b2b2b"/></marker>
+      </defs>
+
+      <!-- Nodo inicial -->
+      <circle cx="180" cy="25" r="9" class="ini"/>
+      <line x1="180" y1="34" x2="180" y2="55" class="flu"/>
+
+      <!-- Acción 1 -->
+      <rect x="110" y="55" width="140" height="34" rx="17" class="acc"/>
+      <text x="180" y="76" class="tx">Insertar tarjeta</text>
+      <line x1="180" y1="89" x2="180" y2="110" class="flu"/>
+
+      <!-- Acción 2 -->
+      <rect x="110" y="110" width="140" height="34" rx="17" class="acc"/>
+      <text x="180" y="131" class="tx">Ingresar NIP</text>
+      <line x1="180" y1="144" x2="180" y2="168" class="flu"/>
+
+      <!-- Decisión -->
+      <polygon points="180,168 220,198 180,228 140,198" class="dec"/>
+      <text x="180" y="202" class="tx">¿NIP ok?</text>
+
+      <!-- Rama no -->
+      <line x1="140" y1="198" x2="60" y2="198" class="flu"/>
+      <text x="100" y="192" class="gu">no</text>
+      <rect x="10" y="181" width="100" height="34" rx="17" class="acc"/>
+      <text x="60" y="202" class="tx">Mostrar error</text>
+
+      <!-- Rama si -->
+      <line x1="180" y1="228" x2="180" y2="250" class="flu"/>
+      <text x="188" y="245" class="gu">sí</text>
+
+      <!-- Barra de bifurcación (fork) -->
+      <rect x="90" y="250" width="180" height="7" class="barra"/>
+      <line x1="130" y1="257" x2="130" y2="278" class="flu"/>
+      <line x1="230" y1="257" x2="230" y2="278" class="flu"/>
+
+      <!-- Acciones paralelas -->
+      <rect x="70" y="278" width="120" height="34" rx="17" class="acc"/>
+      <text x="130" y="299" class="tx">Entregar dinero</text>
+      <rect x="200" y="278" width="130" height="34" rx="17" class="acc"/>
+      <text x="265" y="299" class="tx">Imprimir recibo</text>
+
+      <!-- Barra de unión (join) -->
+      <line x1="130" y1="312" x2="130" y2="335" class="flu"/>
+      <line x1="265" y1="312" x2="265" y2="335" class="flu"/>
+      <rect x="90" y="335" width="180" height="7" class="barra"/>
+      <line x1="180" y1="342" x2="180" y2="366" class="flu"/>
+
+      <!-- Acción final -->
+      <rect x="110" y="366" width="140" height="34" rx="17" class="acc"/>
+      <text x="180" y="387" class="tx">Devolver tarjeta</text>
+      <line x1="180" y1="400" x2="180" y2="424" class="flu"/>
+
+      <!-- Nodo final -->
+      <circle cx="180" cy="437" r="11" class="fin1"/>
+      <circle cx="180" cy="437" r="6" class="fin2"/>
+    </svg>
+    <figcaption>Proceso «retirar dinero»: tras validar el NIP, dos acciones ocurren
+      <strong>en paralelo</strong> (entregar dinero e imprimir recibo) y luego el flujo se
+      <strong>une</strong> antes de terminar.</figcaption>
+  </figure>
+
+  <h2>Vocabulario (6 piezas que debes nombrar)</h2>
+  <table>
+    <tr><th>Pieza</th><th>Cómo se ve</th><th>Qué es</th></tr>
+    <tr><td><strong>Nodo inicial</strong></td><td>Círculo lleno ●</td><td>Dónde arranca el flujo. Solo uno.</td></tr>
+    <tr><td><strong>Acción / actividad</strong></td><td>Rectángulo de esquinas redondeadas</td><td>Un paso que se ejecuta.</td></tr>
+    <tr><td><strong>Flujo</strong></td><td>Flecha →</td><td>El orden: de un nodo al siguiente.</td></tr>
+    <tr><td><strong>Decisión / fusión</strong></td><td>Rombo ◆</td><td>El flujo se parte según una condición (o vuelve a juntarse).</td></tr>
+    <tr><td><strong>Bifurcación / unión (fork/join)</strong></td><td>Barra gruesa ▬</td><td>El flujo se divide en caminos <em>paralelos</em> (fork) y luego se sincroniza (join).</td></tr>
+    <tr><td><strong>Nodo final</strong></td><td>Círculo con borde ◉</td><td>Dónde termina el flujo.</td></tr>
+  </table>
+
+  <h2>La confusión clave: rombo vs. barra</h2>
+  <table>
+    <tr><th></th><th>Rombo ◆ (decisión)</th><th>Barra ▬ (bifurcación)</th></tr>
+    <tr><td>Qué hace</td><td>Elige <strong>UN</strong> camino</td><td>Activa <strong>TODOS</strong> los caminos</td></tr>
+    <tr><td>Cuándo</td><td>Hay una <em>condición</em> («¿NIP ok?»)</td><td>Cosas que pasan <em>a la vez</em></td></tr>
+    <tr><td>Frase clave</td><td>«o esto <em>o</em> aquello»</td><td>«esto <em>y</em> aquello»</td></tr>
+  </table>
+
+  <div class="nota"><strong>Conexión con lo anterior:</strong> el diagrama de actividades suele detallar
+    el <em>flujo interno de un</em> <a href="0001-uml-casos-de-uso.html">caso de uso</a>. Donde el caso
+    de uso dice <em>qué</em> hace el sistema («Retirar dinero»), el de actividades dice <em>cómo</em>
+    fluye ese proceso paso a paso.</div>
+
+  <h2>Cómo dibujarlo en 4 pasos</h2>
+  <ul>
+    <li><strong>1.</strong> Pon el nodo inicial (●) arriba y baja siguiendo el orden real.</li>
+    <li><strong>2.</strong> Cada paso = una acción (rectángulo redondeado).</li>
+    <li><strong>3.</strong> ¿Hay una decisión? Rombo con las condiciones en las flechas de salida.</li>
+    <li><strong>4.</strong> ¿Cosas en paralelo? Barra que abre (fork) y otra que cierra (join). Cierra con el nodo final (◉).</li>
+  </ul>
+
+  <h2>Comprueba lo que aprendiste</h2>
+
+  <div class="quiz" data-correcta="1">
+    <p class="preg">¿Qué representa principalmente un diagrama de actividades?</p>
+    <button>La estructura de datos del sistema</button>
+    <button>El flujo de trabajo, paso a paso</button>
+    <button>El hardware donde corre todo</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="0">
+    <p class="preg">Un rombo dentro del flujo sirve para representar una…</p>
+    <button>Decisión entre caminos posibles</button>
+    <button>Actividad que tarda mucho ahí</button>
+    <button>Conexión con otro subsistema</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">La barra gruesa que abre varios caminos a la vez se llama…</p>
+    <button>Fusión de dos rutas previas</button>
+    <button>Decisión con muchas salidas</button>
+    <button>Bifurcación de flujos paralelos</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">La diferencia entre un rombo y una barra es que el rombo…</p>
+    <button>Siempre activa todos los caminos</button>
+    <button>Marca el inicio del diagrama</button>
+    <button>Elige solo uno de los caminos</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="fuente">
+    <strong>Fuente recomendada:</strong>
+    <a href="https://www.uml-diagrams.org/activity-diagrams.html" target="_blank" rel="noopener">
+    uml-diagrams.org — Activity Diagrams</a> (estándar UML, en inglés).
+    En español, busca «Diagrama de Actividades UML» de <em>EDteam</em> o <em>Píldoras Informáticas</em> en YouTube.
+  </div>
+
+  <div class="nota">📌 <strong>¿Dudas, Gael?</strong> Pregúntame lo que no quede claro — soy tu profe.
+    Truco de examen: <em>rombo</em> = «o esto <em>o</em> aquello» (una condición elige un camino);
+    <em>barra</em> = «esto <em>y</em> aquello» (todo pasa en paralelo).</div>
+
+  <p class="migaja"><a href="0004-uml-secuencia.html">← Lección 4: Secuencia</a> ·
+    <a href="../index.html">Índice</a> ·
+    <a href="0006-uml-estados.html">Lección 6: Estados →</a></p>
+</main>
+
+<footer class="sitio">Lección 5 · UML — Diagrama de Actividades</footer>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
