@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UML · Diagrama de Componentes — Lección 7</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio">
+  <div class="contenedor">
+    <h1>Diagrama de Componentes</h1>
+    <p>UML · Lección 7 — las piezas de software del sistema y cómo se conectan</p>
+  </div>
+</header>
+
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · UML · Componentes ·
+    <a href="../reference/glosario-uml.html">Glosario UML</a></p>
+
+  <p>Hasta ahora vimos <strong>comportamiento</strong> (qué hace el sistema) y <strong>clases</strong>
+  (cómo se organiza el código). El <strong>diagrama de componentes</strong> sube un nivel: muestra las
+  <strong>piezas grandes de software</strong> (módulos, librerías, servicios, ejecutables) y cómo
+  <strong>encajan entre sí</strong>. Es un diagrama <strong>estructural</strong>.</p>
+
+  <div class="nota"><strong>Idea central:</strong> un <em>componente</em> es una parte del sistema que se
+    puede <strong>reemplazar por otra</strong> sin romper el resto, siempre que respete su
+    <strong>interfaz</strong> (el «enchufe» que ofrece o necesita). Pregunta guía: «¿de qué bloques
+    está hecho mi software y qué le pide cada bloque a los demás?»</div>
+
+  <h2>Las piezas del diagrama</h2>
+  <figure>
+    <svg viewBox="0 0 440 260" role="img" aria-label="Diagrama de componentes de una tienda">
+      <style>
+        .comp{fill:#eef4fb;stroke:#1d466f;stroke-width:2}
+        .cn{font-family:system-ui,sans-serif;font-size:12px;fill:#2b2b2b;text-anchor:middle;font-weight:bold}
+        .ci{font-family:Consolas,monospace;font-size:9.5px;fill:#6b6b6b;text-anchor:middle}
+        .dep{stroke:#2b2b2b;stroke-width:1.6;fill:none;stroke-dasharray:5 4;marker-end:url(#c7arrow)}
+        .lbl{font-family:Consolas,monospace;font-size:10px;fill:#6b6b6b;text-anchor:middle}
+        .prov{stroke:#1d466f;stroke-width:1.6;fill:none}
+        .req{stroke:#1d466f;stroke-width:1.6;fill:none}
+      </style>
+      <defs>
+        <marker id="c7arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L8,3 L0,6 Z" fill="#2b2b2b"/></marker>
+      </defs>
+
+      <!-- Componente UI -->
+      <rect x="30" y="30" width="130" height="56" rx="4" class="comp"/>
+      <rect x="20" y="40" width="18" height="12" class="comp"/>
+      <rect x="20" y="60" width="18" height="12" class="comp"/>
+      <text x="95" y="55" class="cn">Tienda Web</text>
+      <text x="95" y="72" class="ci">«componente»</text>
+
+      <!-- dependencia UI -> Pedidos -->
+      <line x1="160" y1="58" x2="280" y2="58" class="dep"/>
+      <text x="220" y="50" class="lbl">usa</text>
+
+      <!-- Componente Pedidos -->
+      <rect x="280" y="30" width="130" height="56" rx="4" class="comp"/>
+      <rect x="270" y="40" width="18" height="12" class="comp"/>
+      <rect x="270" y="60" width="18" height="12" class="comp"/>
+      <text x="345" y="55" class="cn">Servicio Pedidos</text>
+      <text x="345" y="72" class="ci">«componente»</text>
+
+      <!-- interfaz provista (bolita) del servicio Pedidos -->
+      <line x1="345" y1="86" x2="345" y2="120" class="prov"/>
+      <circle cx="345" cy="128" r="8" class="prov" fill="#fff"/>
+      <text x="380" y="132" class="lbl" text-anchor="start">IPedidos</text>
+
+      <!-- dependencia Pedidos -> BD -->
+      <line x1="345" y1="140" x2="345" y2="180" class="dep"/>
+      <text x="375" y="165" class="lbl" text-anchor="start">usa</text>
+
+      <!-- Componente Base de datos -->
+      <rect x="280" y="180" width="130" height="56" rx="4" class="comp"/>
+      <rect x="270" y="190" width="18" height="12" class="comp"/>
+      <rect x="270" y="210" width="18" height="12" class="comp"/>
+      <text x="345" y="205" class="cn">Base de Datos</text>
+      <text x="345" y="222" class="ci">«componente»</text>
+
+      <!-- interfaz requerida (media luna) del componente UI -->
+      <line x1="95" y1="86" x2="95" y2="120" class="req"/>
+      <path d="M83,128 a12,12 0 0 0 24,0" class="req" fill="none"/>
+      <text x="95" y="150" class="lbl">IPedidos (requiere)</text>
+    </svg>
+    <figcaption>Tres <strong>componentes</strong>. <em>Tienda Web</em> depende de <em>Servicio Pedidos</em>,
+      que a su vez usa la <em>Base de Datos</em>. La bolita ●— es una interfaz <strong>provista</strong>
+      (lo que ofrezco); la media luna ⊃ es una interfaz <strong>requerida</strong> (lo que necesito).</figcaption>
+  </figure>
+
+  <h2>Vocabulario (5 piezas que debes nombrar)</h2>
+  <table>
+    <tr><th>Pieza</th><th>Cómo se ve</th><th>Qué es</th></tr>
+    <tr><td><strong>Componente</strong></td><td>Rectángulo con «componente» o el ícono de dos barritas</td><td>Una pieza de software reemplazable (módulo, servicio, librería).</td></tr>
+    <tr><td><strong>Interfaz provista</strong></td><td>Línea con bolita al final ●—</td><td>El servicio que el componente <em>ofrece</em> a otros.</td></tr>
+    <tr><td><strong>Interfaz requerida</strong></td><td>Línea con media luna ⊃</td><td>El servicio que el componente <em>necesita</em> de otro.</td></tr>
+    <tr><td><strong>Dependencia</strong></td><td>Flecha punteada - - ▷</td><td>«Este componente usa a aquel».</td></tr>
+    <tr><td><strong>Puerto</strong></td><td>Cuadrito en el borde del componente</td><td>El punto por donde entra/sale una interfaz.</td></tr>
+  </table>
+
+  <div class="nota"><strong>El detalle que más se pregunta:</strong> <em>bolita</em> = <strong>provee</strong>
+    (yo lo doy), <em>media luna</em> = <strong>requiere</strong> (yo lo necesito). Cuando la bolita de uno
+    encaja en la media luna de otro, están <strong>conectados</strong> por esa interfaz. A eso se le
+    llama «ensamble» (bola-y-hueco).</div>
+
+  <h2>No lo confundas con Clases ni con Despliegue</h2>
+  <table>
+    <tr><th></th><th>Clases</th><th>Componentes</th><th>Despliegue</th></tr>
+    <tr><td>Muestra…</td><td>El <strong>código</strong> fino (atributos, métodos)</td><td>Las <strong>piezas grandes</strong> de software</td><td><strong>Dónde corre</strong> el software (hardware)</td></tr>
+    <tr><td>Nivel</td><td>Detalle</td><td>Arquitectura de software</td><td>Arquitectura física</td></tr>
+    <tr><td>Ejemplo de caja</td><td>Clase <em>Pedido</em></td><td>Módulo <em>Servicio Pedidos</em></td><td>Servidor, teléfono, BD física</td></tr>
+  </table>
+
+  <h2>Cómo dibujarlo en 4 pasos</h2>
+  <ul>
+    <li><strong>1.</strong> Lista las piezas grandes de tu software (front, back, base de datos, servicios).</li>
+    <li><strong>2.</strong> Dibuja cada una como un rectángulo «componente».</li>
+    <li><strong>3.</strong> Marca qué <em>ofrece</em> cada uno (bolita) y qué <em>necesita</em> (media luna).</li>
+    <li><strong>4.</strong> Une con flechas punteadas quién <em>usa</em> a quién.</li>
+  </ul>
+
+  <h2>Comprueba lo que aprendiste</h2>
+
+  <div class="quiz" data-correcta="1">
+    <p class="preg">El diagrama de componentes es un diagrama de tipo…</p>
+    <button>Comportamiento (qué hace el sistema)</button>
+    <button>Estructural (de qué piezas está hecho)</button>
+    <button>De interacción entre actores</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">Una interfaz dibujada como una <em>bolita</em> ●— indica que el componente…</p>
+    <button>Necesita ese servicio de otro</button>
+    <button>Corre en un servidor externo</button>
+    <button>Ofrece (provee) ese servicio</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="0">
+    <p class="preg">Una <em>media luna</em> ⊃ en un componente significa que…</p>
+    <button>Requiere (necesita) ese servicio</button>
+    <button>Provee ese servicio a otros</button>
+    <button>Es el estado inicial del objeto</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="1">
+    <p class="preg">Lo que hace «reemplazable» a un componente es que respeta su…</p>
+    <button>Color y tamaño en el diagrama</button>
+    <button>Interfaz (lo que ofrece y necesita)</button>
+    <button>Número de atributos privados</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="fuente">
+    <strong>Fuente recomendada:</strong>
+    <a href="https://www.uml-diagrams.org/component-diagrams.html" target="_blank" rel="noopener">
+    uml-diagrams.org — Component Diagrams</a> (estándar UML, en inglés).
+    En español, busca «Diagrama de Componentes UML» de <em>EDteam</em> o <em>Píldoras Informáticas</em> en YouTube.
+  </div>
+
+  <div class="nota">📌 <strong>¿Dudas, Gael?</strong> Pregúntame lo que no quede claro — soy tu profe.
+    Truco de examen: <em>bolita</em> = <strong>provee</strong>, <em>media luna</em> = <strong>requiere</strong>.
+    Componentes = piezas de <em>software</em>; en la próxima lección (Despliegue) verás <em>dónde</em>
+    corren esas piezas.</div>
+
+  <p class="migaja"><a href="0006-uml-estados.html">← Lección 6: Estados</a> ·
+    <a href="../index.html">Índice</a> ·
+    <a href="0008-uml-despliegue.html">Lección 8: Despliegue →</a></p>
+</main>
+
+<footer class="sitio">Lección 7 · UML — Diagrama de Componentes</footer>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
