@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD · Diccionario de datos — Lección 13</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio">
+  <div class="contenedor">
+    <h1>Diccionario de datos</h1>
+    <p>Bases de datos · Lección 13 — el catálogo que describe cada dato de la base de datos</p>
+  </div>
+</header>
+
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · Bases de datos · Diccionario de datos</p>
+
+  <p>Ya diseñaste las <a href="0011-bd-modelo-relacional.html">tablas</a> y las
+  <a href="0012-bd-normalizacion.html">normalizaste</a>. El <strong>diccionario de datos</strong> es el
+  <strong>documento que describe cada columna</strong>: su nombre, qué tipo de dato guarda, cuánto mide, si
+  puede ir vacía y si es clave. Es la «ficha técnica» de la base de datos.</p>
+
+  <div class="nota"><strong>Idea central:</strong> mientras el modelo E-R <em>dibuja</em> los datos, el
+    diccionario los <em>describe con palabras y reglas exactas</em>. Sirve para que cualquier persona del
+    equipo entienda qué significa cada campo sin adivinar. Pregunta guía: «¿qué guarda esta columna,
+    de qué tipo, y qué reglas cumple?»</div>
+
+  <h2>Cómo se ve un diccionario de datos</h2>
+  <p>Es una tabla con una fila por cada columna de la base de datos. Ejemplo para la tabla
+  <strong>Cliente</strong>:</p>
+  <table>
+    <tr><th>Campo</th><th>Tipo</th><th>Tamaño</th><th>Nulo</th><th>Clave</th><th>Descripción</th></tr>
+    <tr><td><code>id_cli</code></td><td>Entero</td><td>—</td><td>No</td><td>PK</td><td>Identificador único del cliente.</td></tr>
+    <tr><td><code>nombre</code></td><td>Texto</td><td>50</td><td>No</td><td>—</td><td>Nombre completo del cliente.</td></tr>
+    <tr><td><code>correo</code></td><td>Texto</td><td>80</td><td>Sí</td><td>—</td><td>Correo electrónico de contacto.</td></tr>
+    <tr><td><code>id_ciudad</code></td><td>Entero</td><td>—</td><td>No</td><td>FK</td><td>Ciudad del cliente (apunta a tabla Ciudad).</td></tr>
+  </table>
+
+  <h2>Las columnas típicas de un diccionario</h2>
+  <table>
+    <tr><th>Columna</th><th>Qué dice</th></tr>
+    <tr><td><strong>Campo / nombre</strong></td><td>Cómo se llama la columna (ej. <code>id_cli</code>).</td></tr>
+    <tr><td><strong>Tipo de dato</strong></td><td>Qué clase de valor guarda: entero, texto, fecha, decimal…</td></tr>
+    <tr><td><strong>Tamaño / longitud</strong></td><td>Cuánto mide como máximo (ej. texto de 50 caracteres).</td></tr>
+    <tr><td><strong>¿Permite nulo?</strong></td><td>Si el campo puede quedar <strong>vacío</strong> (Sí) o es obligatorio (No).</td></tr>
+    <tr><td><strong>Clave</strong></td><td>Si es <strong>PK</strong> (primaria), <strong>FK</strong> (foránea) o ninguna.</td></tr>
+    <tr><td><strong>Descripción</strong></td><td>Qué significa el dato, en palabras.</td></tr>
+  </table>
+
+  <div class="nota"><strong>Puente con lo anterior:</strong> las columnas <em>Clave</em> del diccionario son las
+    mismas <a href="0011-bd-modelo-relacional.html">PK y FK</a> que ya conoces; los <em>tipos</em> concretan
+    lo que en el <a href="0010-bd-entidad-relacion.html">modelo E-R</a> eran solo atributos. El diccionario
+    junta todo en un solo documento formal.</div>
+
+  <h2>¿Para qué sirve?</h2>
+  <ul>
+    <li><strong>Documenta:</strong> cualquiera entiende la base de datos sin preguntar.</li>
+    <li><strong>Evita confusiones:</strong> deja claro si <code>fecha</code> es de nacimiento o de registro.</li>
+    <li><strong>Guía la construcción:</strong> del diccionario se sacan directo los <code>CREATE TABLE</code>.</li>
+  </ul>
+
+  <div class="nota"><strong>Ojo:</strong> «Nulo» no es lo mismo que «cero» ni que «vacío escrito». Nulo significa
+    <em>que no hay dato</em>. Una PK <strong>nunca</strong> puede ser nula; una columna opcional (como un
+    segundo teléfono) sí. Es un detalle que suelen preguntar.</div>
+
+  <h2>Comprueba lo que aprendiste</h2>
+
+  <div class="quiz" data-correcta="1">
+    <p class="preg">El diccionario de datos es, sobre todo, un documento que sirve para…</p>
+    <button>Dibujar las relaciones con rombos</button>
+    <button>Describir cada columna en detalle</button>
+    <button>Ejecutar consultas sobre la tabla</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">Que un campo «permita nulo» significa que ese campo puede…</p>
+    <button>Guardar siempre el número cero</button>
+    <button>Repetirse en muchas de las filas</button>
+    <button>Quedarse vacío, sin ningún dato</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="0">
+    <p class="preg">En la columna «Tipo de dato» de un diccionario pondrías cosas como…</p>
+    <button>Entero, texto, fecha o decimal</button>
+    <button>Primaria, foránea o candidata</button>
+    <button>Alumno, curso o bien pedido</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">Comparado con el modelo E-R, el diccionario de datos aporta sobre todo…</p>
+    <button>El dibujo visual de las entidades</button>
+    <button>Las cardinalidades entre las tablas</button>
+    <button>Las reglas exactas de cada columna</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="fuente">
+    <strong>Fuente recomendada:</strong>
+    <a href="https://es.wikipedia.org/wiki/Diccionario_de_datos" target="_blank" rel="noopener">
+    Wikipedia — Diccionario de datos</a> (en español, buen resumen).
+    En YouTube busca «Diccionario de datos base de datos ejemplo» para ver plantillas reales.
+  </div>
+
+  <div class="nota">📌 <strong>¿Dudas, Gael?</strong> Pregúntame lo que no quede claro — soy tu profe.
+    Truco de examen: el diccionario describe <strong>campo · tipo · tamaño · nulo · clave · descripción</strong>.
+    Es la ficha técnica de la BD. Con esto <strong>cierras Bases de datos</strong>. 🎉</div>
+
+  <p class="migaja"><a href="0012-bd-normalizacion.html">← Lección 12: Normalización</a> ·
+    <a href="../index.html">Índice</a> · Bases de datos</p>
+</main>
+
+<footer class="sitio">Lección 13 · Bases de datos — Diccionario de datos</footer>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

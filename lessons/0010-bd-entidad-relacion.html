@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD · Modelo Entidad-Relación — Lección 10</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio">
+  <div class="contenedor">
+    <h1>Modelo Entidad-Relación</h1>
+    <p>Bases de datos · Lección 10 — dibujar los datos antes de crear las tablas</p>
+  </div>
+</header>
+
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · Bases de datos · Entidad-Relación</p>
+
+  <p>Terminamos UML; ahora empieza <strong>Bases de datos</strong>. Antes de crear tablas en una base
+  de datos, se dibuja un <strong>modelo Entidad-Relación</strong> (modelo <strong>E-R</strong>): un mapa
+  de <strong>qué cosas guardamos</strong> y <strong>cómo se relacionan</strong>. Es al diseño de datos
+  lo que el <a href="0002-uml-clases.html">diagrama de clases</a> es al diseño de objetos.</p>
+
+  <div class="nota"><strong>Idea central:</strong> el modelo E-R tiene tres piezas: <strong>entidades</strong>
+    (las cosas), <strong>atributos</strong> (sus datos) y <strong>relaciones</strong> (cómo se conectan).
+    Pregunta guía: «¿qué cosas importan, qué guardo de cada una, y cómo se enlazan?»</div>
+
+  <h2>Las piezas del modelo</h2>
+  <figure>
+    <svg viewBox="0 0 460 240" role="img" aria-label="Modelo entidad-relación de alumnos y cursos">
+      <style>
+        .ent{fill:#eef7f0;stroke:#6f1d46;stroke-width:2}
+        .en{font-family:system-ui,sans-serif;font-size:12px;fill:#2b2b2b;text-anchor:middle;font-weight:bold}
+        .rel{fill:#f4eee4;stroke:#6f1d46;stroke-width:2}
+        .rn{font-family:system-ui,sans-serif;font-size:11px;fill:#6f1d46;text-anchor:middle;font-weight:bold}
+        .atr{fill:#fff;stroke:#9c3567;stroke-width:1.4}
+        .at{font-family:system-ui,sans-serif;font-size:9.5px;fill:#2b2b2b;text-anchor:middle}
+        .card{font-family:Consolas,monospace;font-size:11px;fill:#6b6b6b}
+        .ln{stroke:#2b2b2b;stroke-width:1.6;fill:none}
+      </style>
+      <!-- Entidad Alumno -->
+      <rect x="20" y="95" width="100" height="44" class="ent"/>
+      <text x="70" y="122" class="en">Alumno</text>
+      <!-- atributos alumno -->
+      <ellipse cx="35" cy="55" rx="34" ry="15" class="atr"/><text x="35" y="59" class="at">matrícula</text>
+      <ellipse cx="105" cy="45" rx="28" ry="15" class="atr"/><text x="105" y="49" class="at">nombre</text>
+      <line x1="52" y1="66" x2="60" y2="95" class="ln"/>
+      <line x1="100" y1="58" x2="82" y2="95" class="ln"/>
+      <!-- Relación -->
+      <polygon points="230,117 270,95 310,117 270,139" class="rel"/>
+      <text x="270" y="121" class="rn">se inscribe</text>
+      <line x1="120" y1="117" x2="230" y2="117" class="ln"/>
+      <text x="165" y="110" class="card">N</text>
+      <!-- Entidad Curso -->
+      <rect x="360" y="95" width="90" height="44" class="ent"/>
+      <text x="405" y="122" class="en">Curso</text>
+      <line x1="310" y1="117" x2="360" y2="117" class="ln"/>
+      <text x="335" y="110" class="card">M</text>
+      <!-- atributo curso -->
+      <ellipse cx="405" cy="185" rx="30" ry="15" class="atr"/><text x="405" y="189" class="at">clave</text>
+      <line x1="405" y1="139" x2="405" y2="170" class="ln"/>
+    </svg>
+    <figcaption>Dos <strong>entidades</strong> (rectángulos): <em>Alumno</em> y <em>Curso</em>. Sus
+      <strong>atributos</strong> son las elipses (matrícula, nombre, clave). El rombo <em>se inscribe</em> es la
+      <strong>relación</strong>. La <strong>N</strong> y la <strong>M</strong> dicen la
+      <strong>cardinalidad</strong>: muchos alumnos con muchos cursos.</figcaption>
+  </figure>
+
+  <h2>Vocabulario (5 piezas que debes nombrar)</h2>
+  <table>
+    <tr><th>Pieza</th><th>Cómo se ve</th><th>Qué es</th></tr>
+    <tr><td><strong>Entidad</strong></td><td>Rectángulo</td><td>Una cosa del mundo real de la que guardamos datos (Alumno, Curso, Producto).</td></tr>
+    <tr><td><strong>Atributo</strong></td><td>Elipse unida a la entidad</td><td>Un dato de esa entidad (nombre, fecha, precio).</td></tr>
+    <tr><td><strong>Atributo clave</strong></td><td>Elipse con texto <u>subrayado</u></td><td>El atributo que <strong>identifica</strong> de forma única (matrícula, clave).</td></tr>
+    <tr><td><strong>Relación</strong></td><td>Rombo entre entidades</td><td>Cómo se asocian dos entidades. El nombre suele ser un verbo (se inscribe, tiene).</td></tr>
+    <tr><td><strong>Cardinalidad</strong></td><td>Etiqueta <code>1</code>, <code>N</code>, <code>M</code> en la línea</td><td>Cuántos de un lado se relacionan con cuántos del otro.</td></tr>
+  </table>
+
+  <div class="nota"><strong>Las tres cardinalidades:</strong>
+    <strong>1:1</strong> (uno con uno — un país tiene un presidente),
+    <strong>1:N</strong> (uno con muchos — un cliente tiene muchos pedidos) y
+    <strong>N:M</strong> (muchos con muchos — alumnos y cursos). Es lo que más se pregunta.</div>
+
+  <h2>Se parece al diagrama de clases, pero no es igual</h2>
+  <table>
+    <tr><th></th><th>Diagrama de Clases (UML)</th><th>Modelo E-R (BD)</th></tr>
+    <tr><td>La caja es…</td><td>Clase (nombre + atributos + métodos)</td><td>Entidad (solo datos, <strong>sin métodos</strong>)</td></tr>
+    <tr><td>Atributos van…</td><td>Dentro de la caja</td><td>En elipses colgando de la entidad</td></tr>
+    <tr><td>La conexión es…</td><td>Asociación (línea, a veces rombo)</td><td>Relación (rombo con verbo)</td></tr>
+    <tr><td>Sirve para…</td><td>Diseñar el software (objetos)</td><td>Diseñar la base de datos (tablas)</td></tr>
+  </table>
+
+  <div class="nota"><strong>Hacia dónde va esto:</strong> del modelo E-R se pasa al
+    <a href="0011-bd-modelo-relacional.html">modelo relacional</a> (las tablas reales). Cada entidad se
+    convierte en una <strong>tabla</strong> y cada atributo en una <strong>columna</strong>. Eso es la
+    próxima lección.</div>
+
+  <h2>Cómo construirlo en 4 pasos</h2>
+  <ul>
+    <li><strong>1.</strong> Identifica las <em>entidades</em> (los sustantivos importantes: Alumno, Curso…).</li>
+    <li><strong>2.</strong> Anota los <em>atributos</em> de cada una y subraya el <em>atributo clave</em>.</li>
+    <li><strong>3.</strong> Une las entidades con <em>relaciones</em> (rombos con un verbo).</li>
+    <li><strong>4.</strong> Marca la <em>cardinalidad</em> (1:1, 1:N o N:M) en cada relación.</li>
+  </ul>
+
+  <h2>Comprueba lo que aprendiste</h2>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">En un modelo E-R, el <em>rectángulo</em> representa una…</p>
+    <button>Relación entre dos de las tablas</button>
+    <button>Cardinalidad de la conexión total</button>
+    <button>Entidad (una cosa que guardamos)</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="0">
+    <p class="preg">El <em>rombo</em> que une dos entidades representa una…</p>
+    <button>Relación entre esas dos entidades</button>
+    <button>Elipse con el atributo primario</button>
+    <button>Columna repetida de una tabla</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="1">
+    <p class="preg">Un cliente puede tener muchos pedidos, y cada pedido es de un solo cliente. Eso es…</p>
+    <button>Relación de tipo muchos a muchos</button>
+    <button>Relación de tipo uno a muchos (1:N)</button>
+    <button>Relación de tipo uno a uno (1:1)</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">El atributo que identifica de forma única a una entidad se llama atributo…</p>
+    <button>Simple y siempre va repetido</button>
+    <button>Método público de la entidad</button>
+    <button>Clave, y se dibuja subrayado</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="fuente">
+    <strong>Fuente recomendada:</strong>
+    <a href="https://www.lucidchart.com/pages/es/diagrama-entidad-relacion" target="_blank" rel="noopener">
+    Lucidchart — Qué es un diagrama entidad-relación</a> (en español, con muchos ejemplos).
+    En YouTube busca «Modelo Entidad-Relación» de <em>Píldoras Informáticas</em>.
+  </div>
+
+  <div class="nota">📌 <strong>¿Dudas, Gael?</strong> Pregúntame lo que no quede claro — soy tu profe.
+    Truco de examen: <strong>rectángulo</strong> = entidad, <strong>elipse</strong> = atributo,
+    <strong>rombo</strong> = relación, y las letras <code>1 / N / M</code> = cardinalidad.</div>
+
+  <p class="migaja"><a href="0009-uml-comunicacion.html">← Lección 9: Comunicación</a> ·
+    <a href="../index.html">Índice</a> ·
+    <a href="0011-bd-modelo-relacional.html">Lección 11: Modelo Relacional →</a></p>
+</main>
+
+<footer class="sitio">Lección 10 · Bases de datos — Modelo Entidad-Relación</footer>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

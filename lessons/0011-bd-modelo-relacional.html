@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD · Modelo Relacional — Lección 11</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio">
+  <div class="contenedor">
+    <h1>Modelo Relacional</h1>
+    <p>Bases de datos · Lección 11 — convertir el modelo E-R en tablas reales</p>
+  </div>
+</header>
+
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · Bases de datos · Modelo Relacional</p>
+
+  <p>El <a href="0010-bd-entidad-relacion.html">modelo E-R</a> es el dibujo. El <strong>modelo relacional</strong>
+  es el resultado: los datos organizados en <strong>tablas</strong>. Cada <strong>entidad se vuelve una
+  tabla</strong>, cada <strong>atributo una columna</strong>, y cada <strong>fila</strong> es un registro
+  concreto. Es el modelo que usan MySQL, PostgreSQL, Oracle y casi toda base de datos.</p>
+
+  <div class="nota"><strong>Idea central:</strong> una tabla se conecta con otra copiando su clave.
+    La <strong>clave primaria</strong> identifica cada fila; la <strong>clave foránea</strong> es esa misma
+    clave puesta en otra tabla para enlazarlas. Pregunta guía: «¿cuál columna identifica la fila, y cuál
+    apunta a otra tabla?»</div>
+
+  <h2>De entidad a tabla</h2>
+  <figure>
+    <svg viewBox="0 0 460 250" role="img" aria-label="Tablas Cliente y Pedido enlazadas por clave foránea">
+      <style>
+        .tt{font-family:system-ui,sans-serif;font-size:12px;fill:#6f1d46;font-weight:bold}
+        .cell{fill:#fff;stroke:#c9b8c2;stroke-width:1}
+        .hd{fill:#6f1d46}
+        .hdt{font-family:system-ui,sans-serif;font-size:10px;fill:#fff;text-anchor:middle;font-weight:bold}
+        .cd{font-family:Consolas,monospace;font-size:10px;fill:#2b2b2b;text-anchor:middle}
+        .pk{fill:#eef7f0}
+        .fk{fill:#f4eee4}
+        .ln{stroke:#9c3567;stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+        .lbl{font-family:system-ui,sans-serif;font-size:9px;fill:#9c3567}
+      </style>
+      <!-- Tabla Cliente -->
+      <text x="20" y="30" class="tt">Cliente</text>
+      <rect x="20" y="38" width="60" height="22" class="hd"/><text x="50" y="53" class="hdt">id_cli</text>
+      <rect x="80" y="38" width="90" height="22" class="hd"/><text x="125" y="53" class="hdt">nombre</text>
+      <rect x="20" y="60" width="60" height="20" class="cell pk"/><text x="50" y="74" class="cd">1</text>
+      <rect x="80" y="60" width="90" height="20" class="cell"/><text x="125" y="74" class="cd">Ana</text>
+      <rect x="20" y="80" width="60" height="20" class="cell pk"/><text x="50" y="94" class="cd">2</text>
+      <rect x="80" y="80" width="90" height="20" class="cell"/><text x="125" y="94" class="cd">Luis</text>
+      <text x="20" y="118" class="lbl">▲ clave primaria (PK)</text>
+
+      <!-- Tabla Pedido -->
+      <text x="270" y="140" class="tt">Pedido</text>
+      <rect x="270" y="148" width="55" height="22" class="hd"/><text x="297" y="163" class="hdt">id_ped</text>
+      <rect x="325" y="148" width="60" height="22" class="hd"/><text x="355" y="163" class="hdt">total</text>
+      <rect x="385" y="148" width="55" height="22" class="hd"/><text x="412" y="163" class="hdt">id_cli</text>
+      <rect x="270" y="170" width="55" height="20" class="cell"/><text x="297" y="184" class="cd">100</text>
+      <rect x="325" y="170" width="60" height="20" class="cell"/><text x="355" y="184" class="cd">$50</text>
+      <rect x="385" y="170" width="55" height="20" class="cell fk"/><text x="412" y="184" class="cd">1</text>
+      <rect x="270" y="190" width="55" height="20" class="cell"/><text x="297" y="204" class="cd">101</text>
+      <rect x="325" y="190" width="60" height="20" class="cell"/><text x="355" y="204" class="cd">$80</text>
+      <rect x="385" y="190" width="55" height="20" class="cell fk"/><text x="412" y="204" class="cd">2</text>
+      <text x="300" y="228" class="lbl">▲ clave foránea (FK) → Cliente.id_cli</text>
+
+      <!-- enlace PK-FK -->
+      <path d="M 80 70 C 200 70, 300 180, 385 180" class="ln"/>
+    </svg>
+    <figcaption>La tabla <strong>Cliente</strong> tiene la clave primaria <code>id_cli</code>. La tabla
+      <strong>Pedido</strong> repite ese <code>id_cli</code> como <strong>clave foránea</strong>: así el
+      pedido 100 «sabe» que es de Ana (id 1). La línea punteada es el enlace lógico entre ambas.</figcaption>
+  </figure>
+
+  <h2>Vocabulario (5 piezas que debes nombrar)</h2>
+  <table>
+    <tr><th>Pieza</th><th>Otro nombre</th><th>Qué es</th></tr>
+    <tr><td><strong>Tabla</strong></td><td>Relación</td><td>Estructura de filas y columnas. Nace de una entidad.</td></tr>
+    <tr><td><strong>Fila</strong></td><td>Registro / tupla</td><td>Un dato concreto (un cliente, un pedido).</td></tr>
+    <tr><td><strong>Columna</strong></td><td>Campo / atributo</td><td>Un dato que se guarda de cada fila (nombre, total).</td></tr>
+    <tr><td><strong>Clave primaria (PK)</strong></td><td>Primary key</td><td>Columna que identifica de forma <strong>única</strong> cada fila. No se repite ni queda vacía.</td></tr>
+    <tr><td><strong>Clave foránea (FK)</strong></td><td>Foreign key</td><td>Columna que <strong>apunta</strong> a la PK de otra tabla. Así se enlazan las tablas.</td></tr>
+  </table>
+
+  <div class="nota"><strong>El detalle que más se pregunta:</strong> la <strong>PK</strong> identifica
+    <em>su propia</em> fila; la <strong>FK</strong> es una copia de esa PK puesta en <em>otra</em> tabla para
+    conectarlas. PK = «quién soy»; FK = «a quién pertenezco».</div>
+
+  <h2>Cómo se traduce el E-R a tablas</h2>
+  <table>
+    <tr><th>En el modelo E-R…</th><th>En el modelo relacional se vuelve…</th></tr>
+    <tr><td>Entidad</td><td>Una <strong>tabla</strong></td></tr>
+    <tr><td>Atributo</td><td>Una <strong>columna</strong></td></tr>
+    <tr><td>Atributo clave (subrayado)</td><td>La <strong>clave primaria</strong></td></tr>
+    <tr><td>Relación <strong>1:N</strong></td><td>La PK del lado «1» se copia como <strong>FK</strong> en el lado «N»</td></tr>
+    <tr><td>Relación <strong>N:M</strong></td><td>Nace una <strong>tabla intermedia</strong> con las dos claves</td></tr>
+  </table>
+
+  <div class="nota"><strong>Ojo con N:M:</strong> muchos-a-muchos no se puede guardar directo en dos tablas;
+    se crea una <strong>tercera tabla</strong> (ej. <code>Inscripcion</code>) que junta la PK de Alumno y la
+    de Curso. Este es un truco clásico de examen.</div>
+
+  <div class="nota"><strong>Hacia dónde va esto:</strong> ya con las tablas, el siguiente paso es
+    <strong>normalizar</strong> (1FN, 2FN, 3FN) para quitar datos repetidos y evitar errores. Esa es la
+    próxima lección.</div>
+
+  <h2>Comprueba lo que aprendiste</h2>
+
+  <div class="quiz" data-correcta="1">
+    <p class="preg">La columna que identifica de forma única cada fila de una tabla es la clave…</p>
+    <button>Foránea, que apunta hacia afuera</button>
+    <button>Primaria, que no se repite nunca</button>
+    <button>Secundaria, que puede ir vacía</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">La columna que apunta a la clave primaria de otra tabla se llama clave…</p>
+    <button>Primaria del registro actual leído</button>
+    <button>Candidata para futuros registros</button>
+    <button>Foránea, que enlaza las dos tablas</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="0">
+    <p class="preg">Al pasar de E-R a tablas, cada <em>entidad</em> se convierte en una…</p>
+    <button>Tabla con filas y con columnas</button>
+    <button>Fila dentro de otra de las tablas</button>
+    <button>Relación dibujada con un rombo</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">Para representar una relación muchos a muchos (N:M) hay que crear…</p>
+    <button>Solo una clave primaria más larga</button>
+    <button>Dos columnas dentro de una tabla</button>
+    <button>Una tabla intermedia con ambas claves</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="fuente">
+    <strong>Fuente recomendada:</strong>
+    <a href="https://www.lucidchart.com/pages/es/que-es-un-modelo-relacional" target="_blank" rel="noopener">
+    Lucidchart — Qué es el modelo relacional</a> (en español).
+    En YouTube busca «Modelo Relacional / claves primaria y foránea» de <em>Píldoras Informáticas</em>.
+  </div>
+
+  <div class="nota">📌 <strong>¿Dudas, Gael?</strong> Pregúntame lo que no quede claro — soy tu profe.
+    Truco de examen: <strong>PK</strong> = «quién soy» (única, no vacía); <strong>FK</strong> = «a quién
+    pertenezco» (copia de la PK de otra tabla). N:M → siempre una tabla intermedia.</div>
+
+  <p class="migaja"><a href="0010-bd-entidad-relacion.html">← Lección 10: Entidad-Relación</a> ·
+    <a href="../index.html">Índice</a> · Bases de datos</p>
+</main>
+
+<footer class="sitio">Lección 11 · Bases de datos — Modelo Relacional</footer>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

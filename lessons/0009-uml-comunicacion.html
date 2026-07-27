@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UML · Diagrama de Comunicación — Lección 9</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio">
+  <div class="contenedor">
+    <h1>Diagrama de Comunicación</h1>
+    <p>UML · Lección 9 — los mismos mensajes que Secuencia, pero numerados en vez de ordenados por tiempo</p>
+  </div>
+</header>
+
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · UML · Comunicación ·
+    <a href="../reference/glosario-uml.html">Glosario UML</a></p>
+
+  <p>El <a href="0004-uml-secuencia.html">diagrama de secuencia</a> muestra <em>cuándo</em> se mandan
+  los mensajes (el tiempo baja por la página). El <strong>diagrama de comunicación</strong>
+  (antes llamado <em>colaboración</em>) muestra <strong>lo mismo desde otro ángulo</strong>: qué objetos
+  colaboran y qué mensajes se pasan — pero el orden se indica con <strong>números</strong>, no con la
+  posición vertical. Es un diagrama <strong>de comportamiento</strong>.</p>
+
+  <div class="nota"><strong>Idea central:</strong> Secuencia y Comunicación cuentan la <em>misma historia</em>.
+    Secuencia resalta el <strong>tiempo</strong>; Comunicación resalta las <strong>conexiones</strong>
+    (quién habla con quién). Pregunta guía: «¿qué objetos están enlazados y en qué orden se mandan los mensajes?»</div>
+
+  <h2>Las piezas del diagrama</h2>
+  <figure>
+    <svg viewBox="0 0 460 220" role="img" aria-label="Diagrama de comunicación de un cajero">
+      <style>
+        .obj{fill:#fff;stroke:#6f1d46;stroke-width:2}
+        .on{font-family:Consolas,monospace;font-size:11px;fill:#2b2b2b;text-anchor:middle;text-decoration:underline}
+        .lnk{stroke:#2b2b2b;stroke-width:1.6}
+        .msg{font-family:system-ui,sans-serif;font-size:10px;fill:#6f1d46;text-anchor:middle}
+      </style>
+      <!-- Objeto :Cajero -->
+      <rect x="30" y="90" width="110" height="34" class="obj"/>
+      <text x="85" y="111" class="on">: Cajero</text>
+      <!-- Objeto :Cuenta -->
+      <rect x="320" y="30" width="110" height="34" class="obj"/>
+      <text x="375" y="51" class="on">: Cuenta</text>
+      <!-- Objeto :Recibo -->
+      <rect x="320" y="150" width="110" height="34" class="obj"/>
+      <text x="375" y="171" class="on">: Recibo</text>
+
+      <!-- enlace Cajero-Cuenta -->
+      <line x1="140" y1="102" x2="320" y2="52" class="lnk"/>
+      <text x="230" y="66" class="msg">1: retirar(monto)</text>
+      <text x="230" y="80" class="msg">2: saldo = consultar()</text>
+      <!-- enlace Cajero-Recibo -->
+      <line x1="140" y1="112" x2="320" y2="162" class="lnk"/>
+      <text x="230" y="150" class="msg">3: imprimir()</text>
+    </svg>
+    <figcaption>Tres <strong>objetos</strong> (rectángulos con nombre subrayado) unidos por <strong>enlaces</strong>.
+      Sobre cada enlace van los <strong>mensajes numerados</strong>: <code>1</code>, <code>2</code>, <code>3</code>
+      marcan el orden. Es la misma escena que un diagrama de secuencia, pero «aplanada».</figcaption>
+  </figure>
+
+  <h2>Vocabulario (4 piezas que debes nombrar)</h2>
+  <table>
+    <tr><th>Pieza</th><th>Cómo se ve</th><th>Qué es</th></tr>
+    <tr><td><strong>Objeto</strong></td><td>Rectángulo, nombre subrayado <code>: Clase</code></td><td>Un participante de la colaboración (igual que en <a href="0003-uml-objetos.html">Objetos</a>).</td></tr>
+    <tr><td><strong>Enlace</strong></td><td>Línea entre dos objetos</td><td>La conexión por la que pueden mandarse mensajes.</td></tr>
+    <tr><td><strong>Mensaje</strong></td><td>Texto con flechita sobre el enlace</td><td>La llamada de un objeto a otro (un método).</td></tr>
+    <tr><td><strong>Número de secuencia</strong></td><td>Número antes del mensaje (<code>1:</code>, <code>2:</code>)</td><td>El <strong>orden</strong> en que ocurren. Aquí el orden lo dan los números, no la posición.</td></tr>
+  </table>
+
+  <div class="nota"><strong>El detalle que más se pregunta:</strong> en <em>Secuencia</em> el orden se lee
+    <strong>de arriba hacia abajo</strong>; en <em>Comunicación</em> el orden se lee por los
+    <strong>números</strong> de los mensajes. Misma información, distinta forma de leer el orden.</div>
+
+  <h2>No lo confundas con Secuencia</h2>
+  <table>
+    <tr><th></th><th>Secuencia</th><th>Comunicación</th></tr>
+    <tr><td>Resalta…</td><td>El <strong>tiempo</strong> (cuándo)</td><td>Las <strong>conexiones</strong> (quién con quién)</td></tr>
+    <tr><td>El orden se ve por…</td><td>La posición vertical (arriba→abajo)</td><td>Los <strong>números</strong> de los mensajes</td></tr>
+    <tr><td>Objetos dibujados como…</td><td>Cabezas con línea de vida vertical</td><td>Rectángulos sueltos unidos por enlaces</td></tr>
+    <tr><td>Bueno para…</td><td>Ver el orden temporal claro</td><td>Ver la red de colaboración entre objetos</td></tr>
+  </table>
+
+  <div class="nota"><strong>Conexión con lo anterior:</strong> los objetos y enlaces son los mismos de
+    <a href="0003-uml-objetos.html">Objetos</a>; los mensajes son los mismos de
+    <a href="0004-uml-secuencia.html">Secuencia</a>. Comunicación no inventa piezas nuevas: recombina las que ya conoces.</div>
+
+  <h2>Cómo dibujarlo en 4 pasos</h2>
+  <ul>
+    <li><strong>1.</strong> Dibuja los <em>objetos</em> que participan como rectángulos (nombre subrayado).</li>
+    <li><strong>2.</strong> Une con una <em>línea (enlace)</em> los objetos que se comunican.</li>
+    <li><strong>3.</strong> Escribe cada <em>mensaje</em> sobre el enlace, con una flechita hacia el receptor.</li>
+    <li><strong>4.</strong> Numera los mensajes (<code>1:</code>, <code>2:</code>…) para marcar el orden.</li>
+  </ul>
+
+  <h2>Comprueba lo que aprendiste</h2>
+
+  <div class="quiz" data-correcta="1">
+    <p class="preg">En un diagrama de comunicación, el <em>orden</em> de los mensajes se indica con…</p>
+    <button>La posición vertical de arriba abajo</button>
+    <button>Números escritos antes de cada mensaje</button>
+    <button>El color de cada una de las flechas</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">La línea que une dos objetos y permite que se manden mensajes se llama…</p>
+    <button>Estado inicial de la colaboración</button>
+    <button>Barra de activación del objeto</button>
+    <button>Enlace entre los dos objetos</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="0">
+    <p class="preg">El diagrama de comunicación cuenta la misma historia que el diagrama de…</p>
+    <button>Secuencia, pero resaltando conexiones</button>
+    <button>Clases, pero mostrando el código</button>
+    <button>Despliegue, pero mostrando hardware</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-correcta="2">
+    <p class="preg">En comunicación, el nombre de cada objeto participante se escribe…</p>
+    <button>En mayúsculas y siempre en negrita</button>
+    <button>Dentro de un rombo con condición</button>
+    <button>Subrayado, con formato <code>: Clase</code></button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="fuente">
+    <strong>Fuente recomendada:</strong>
+    <a href="https://www.uml-diagrams.org/communication-diagrams.html" target="_blank" rel="noopener">
+    uml-diagrams.org — Communication Diagrams</a> (estándar UML, en inglés).
+    En español, busca «Diagrama de Colaboración / Comunicación UML» de <em>EDteam</em> en YouTube.
+  </div>
+
+  <div class="nota">📌 <strong>¿Dudas, Gael?</strong> Pregúntame lo que no quede claro — soy tu profe.
+    Truco de examen: Secuencia = orden por <strong>tiempo</strong> (arriba→abajo); Comunicación = orden por
+    <strong>números</strong>. Es la misma escena vista distinto. ¡Con esta cierras UML! 🎉</div>
+
+  <p class="migaja"><a href="0008-uml-despliegue.html">← Lección 8: Despliegue</a> ·
+    <a href="../index.html">Índice</a> ·
+    <a href="0010-bd-entidad-relacion.html">Lección 10: Entidad-Relación →</a></p>
+</main>
+
+<footer class="sitio">Lección 9 · UML — Diagrama de Comunicación</footer>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
