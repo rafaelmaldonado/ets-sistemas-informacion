@@ -22,7 +22,7 @@ body {
 .contenedor { max-width: var(--ancho); margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
 header.sitio { background: var(--guinda); color: #fff; }
 header.sitio .contenedor { padding-top: 2rem; padding-bottom: 2rem; }
-header.sitio h1 { margin: 0; font-size: 1.9rem; }
+header.sitio h1 { margin: 0; color: inherit; font-size: 1.9rem; }
 header.sitio p { margin: .4rem 0 0; opacity: .9; font-size: 1rem; }
 h1, h2, h3 { line-height: 1.25; color: var(--guinda); font-weight: 700; }
 h2 { margin-top: 2.4rem; border-bottom: 2px solid var(--linea); padding-bottom: .3rem; }

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis · Casos de uso — Lección 16</title><link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio"><div class="contenedor"><h1>Casos de uso para analizar</h1>
+  <p>Análisis de sistemas · Lección 16 — convertir una elipse UML en una historia comprobable</p>
+</div></header>
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · Análisis de sistemas · Casos de uso</p>
+
+  <p>El <a href="0001-uml-casos-de-uso.html">diagrama UML</a> muestra el mapa: actores y objetivos. En análisis,
+  cada caso de uso también se <strong>describe con texto</strong> para precisar qué ocurre desde que un actor
+  inicia hasta que obtiene un resultado.</p>
+
+  <div class="nota"><strong>Idea central:</strong> nombra el caso con <strong>verbo + sustantivo</strong> y
+  documenta una meta, condiciones y pasos observables. No describas botones ni código.</div>
+
+  <h2>Ficha mínima de un caso de uso</h2>
+  <table>
+    <tr><th>Parte</th><th>Ejemplo: Registrar inscripción</th></tr>
+    <tr><td><strong>Actor / objetivo</strong></td><td>Alumno / quedar inscrito en una materia</td></tr>
+    <tr><td><strong>Precondición</strong></td><td>El alumno inició sesión y tiene cupo disponible.</td></tr>
+    <tr><td><strong>Flujo principal</strong></td><td>1. Elige materia. 2. El sistema valida cupo. 3. Registra la inscripción. 4. Muestra comprobante.</td></tr>
+    <tr><td><strong>Flujo alterno</strong></td><td>2a. Sin cupo: el sistema informa y no registra.</td></tr>
+    <tr><td><strong>Postcondición</strong></td><td>La inscripción queda guardada.</td></tr>
+  </table>
+
+  <div class="nota"><strong>Puente:</strong> cada caso de uso desarrolla uno o más
+  <a href="0014-analisis-requerimientos.html">requerimientos funcionales</a>. El diagrama da la vista general;
+  la ficha explica el comportamiento sin decidir todavía cómo programarlo.</div>
+
+  <h2>Comprueba lo que aprendiste</h2>
+  <div class="quiz" data-correcta="0"><p class="preg">¿Cuál es un buen nombre de caso de uso?</p>
+    <button>Registrar una inscripción</button><button>Pantalla color guinda</button><button>Base muy rápida</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="0"><p class="preg">Una precondición describe una…</p>
+    <button>Situación verdadera antes</button><button>Resultado logrado después</button><button>Error ocurrido durante</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="0"><p class="preg">El flujo principal representa el…</p>
+    <button>Camino normal exitoso</button><button>Diseño físico interno</button><button>Listado completo técnico</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="0"><p class="preg">¿Cuál puede ser una postcondición?</p>
+    <button>Alumno queda inscrito</button><button>Alumno inicia sesión</button><button>Sistema muestra formulario</button><div class="fb"></div></div>
+
+  <div class="fuente"><strong>Fuente primaria recomendada:</strong>
+    <a href="https://www.omg.org/spec/UML/2.5.1/About-UML" target="_blank" rel="noopener">OMG — UML 2.5.1</a>.
+    Usa la norma para la definición; esta ficha conserva solo lo necesario para el examen.</div>
+  <div class="nota">📌 <strong>¿Dudas, Gael?</strong> Pregúntame. Recuerda:
+    <strong>pre</strong> = antes · flujo principal = éxito · alterno = variación · <strong>post</strong> = después.
+    Repasa la ficha en el <a href="../reference/glosario-analisis.html">glosario</a>.</div>
+
+  <p class="migaja"><a href="0015-analisis-actores.html">← Lección 15: Actores</a> ·
+    <a href="../index.html">Índice</a> · <a href="0017-analisis-levantamiento.html">Lección 17: Levantamiento →</a></p>
+</main>
+<footer class="sitio">Lección 16 · Análisis de sistemas — Casos de uso</footer><script src="../assets/quiz.js"></script>
+</body></html>
+

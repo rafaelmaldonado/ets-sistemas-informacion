@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis · Requerimientos — Lección 14</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio"><div class="contenedor">
+  <h1>Requerimientos funcionales y no funcionales</h1>
+  <p>Análisis de sistemas · Lección 14 — distinguir qué hace el sistema y qué calidad debe tener</p>
+</div></header>
+
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · Análisis de sistemas · Requerimientos</p>
+
+  <p>Un <strong>requerimiento</strong> expresa una necesidad que el sistema debe satisfacer. Antes de diseñar
+  clases o tablas, el analista aclara qué esperan las personas interesadas. Así se evita construir bien
+  el sistema equivocado.</p>
+
+  <div class="nota"><strong>Idea central:</strong> un requerimiento <strong>funcional</strong> dice
+  <em>qué hace</em> el sistema; uno <strong>no funcional</strong> dice qué calidad o restricción debe cumplir.
+  Ambos deben poder comprobarse.</div>
+
+  <h2>La diferencia en un ejemplo</h2>
+  <table>
+    <tr><th>Tipo</th><th>Pregunta</th><th>Ejemplo verificable</th></tr>
+    <tr><td><strong>Funcional</strong></td><td>¿Qué hará?</td><td>«El sistema enviará un comprobante al registrar el pago».</td></tr>
+    <tr><td><strong>No funcional</strong></td><td>¿Con qué calidad o límite?</td><td>«El comprobante aparecerá en menos de 2 segundos».</td></tr>
+  </table>
+
+  <p>Los no funcionales suelen hablar de <strong>rendimiento, seguridad, disponibilidad, facilidad de uso</strong>
+  o restricciones técnicas. «Será rápido» no basta: hay que convertirlo en una medida comprobable.</p>
+
+  <div class="nota"><strong>Plantilla mínima:</strong> «El sistema deberá <strong>verbo + resultado</strong>
+  [bajo una condición] [con una medida]». Ejemplo: «El sistema deberá bloquear la cuenta después de tres
+  intentos fallidos».</div>
+
+  <h2>Comprueba lo que aprendiste</h2>
+  <div class="quiz" data-correcta="0">
+    <p class="preg">¿Cuál es un requerimiento funcional?</p>
+    <button>El sistema emitirá recibos</button>
+    <button>La pantalla será clara</button>
+    <button>La respuesta tardará segundos</button><div class="fb"></div>
+  </div>
+  <div class="quiz" data-correcta="0">
+    <p class="preg">¿Cuál requisito de rendimiento sí puede medirse?</p>
+    <button>Responderá en dos segundos</button>
+    <button>Responderá bastante rápido siempre</button>
+    <button>Responderá de forma agradable</button><div class="fb"></div>
+  </div>
+  <div class="quiz" data-correcta="0">
+    <p class="preg">Un requerimiento funcional responde principalmente…</p>
+    <button>Qué hace el sistema</button>
+    <button>Cómo luce el sistema</button>
+    <button>Quién programa el sistema</button><div class="fb"></div>
+  </div>
+  <div class="quiz" data-correcta="0">
+    <p class="preg">¿Cuál requisito de seguridad es verificable?</p>
+    <button>Bloqueará tras tres intentos</button>
+    <button>Tendrá seguridad muy buena</button>
+    <button>Será completamente seguro siempre</button><div class="fb"></div>
+  </div>
+
+  <div class="fuente"><strong>Fuente primaria recomendada:</strong>
+    <a href="https://cpre.ireb.org/en/downloads-and-resources/glossary" target="_blank" rel="noopener">IREB — CPRE Glossary</a>.
+    Consulta <em>Requirement</em>, <em>Functional requirement</em>, <em>Quality requirement</em> y <em>Constraint</em>.</div>
+
+  <div class="nota">📌 <strong>¿Dudas, Gael?</strong> Pregúntame lo que no quede claro. Para el examen:
+    funcional = <strong>qué hace</strong>; no funcional = <strong>calidad o límite medible</strong>.
+    Repasa ambos en el <a href="../reference/glosario-analisis.html">glosario de Análisis</a>.</div>
+
+  <p class="migaja"><a href="0013-bd-diccionario-datos.html">← Lección 13: Diccionario</a> ·
+    <a href="../index.html">Índice</a> · <a href="0015-analisis-actores.html">Lección 15: Actores →</a></p>
+</main>
+<footer class="sitio">Lección 14 · Análisis de sistemas — Requerimientos</footer>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
+

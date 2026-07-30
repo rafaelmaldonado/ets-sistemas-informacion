@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis · Actores — Lección 15</title><link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio"><div class="contenedor"><h1>Actores</h1>
+  <p>Análisis de sistemas · Lección 15 — encontrar los roles externos que tienen objetivos</p>
+</div></header>
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · Análisis de sistemas · Actores</p>
+
+  <p>Ya dibujaste actores en <a href="0001-uml-casos-de-uso.html">UML Casos de uso</a>. Ahora úsalos para
+  analizar: un <strong>actor es un rol externo</strong> que interactúa con el sistema para lograr un objetivo.
+  Puede ser una persona, otro sistema, un dispositivo o el tiempo.</p>
+
+  <div class="nota"><strong>Idea central:</strong> nombra el <strong>rol</strong>, no a la persona ni a la
+  pantalla: <em>Alumno</em>, no «Gael»; <em>Pasarela de pago</em>, no «botón Pagar».</div>
+
+  <h2>Cómo descubrirlos</h2>
+  <ol>
+    <li>Marca el <strong>límite</strong>: ¿qué sistema estás analizando?</li>
+    <li>Pregunta quién inicia cada objetivo: es el <strong>actor primario</strong>.</li>
+    <li>Pregunta qué rol externo ayuda a completarlo: es un <strong>actor secundario</strong>.</li>
+  </ol>
+
+  <table>
+    <tr><th>Objetivo</th><th>Actor primario</th><th>Actor secundario</th></tr>
+    <tr><td>Pagar una inscripción</td><td>Alumno</td><td>Banco</td></tr>
+    <tr><td>Emitir una boleta</td><td>Control escolar</td><td>Servicio de firma</td></tr>
+  </table>
+
+  <div class="nota"><strong>Prueba rápida:</strong> si algo está dentro del sistema o no persigue/apoya un
+  objetivo externo, no es actor. Una base de datos interna y una pantalla son partes del sistema.</div>
+
+  <h2>Comprueba lo que aprendiste</h2>
+  <div class="quiz" data-correcta="0"><p class="preg">¿Cuál opción puede ser un actor?</p>
+    <button>La persona que compra</button><button>La pantalla de pago</button><button>El botón para pagar</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="0"><p class="preg">¿Cuál nombre expresa correctamente un rol?</p>
+    <button>Cliente del comercio</button><button>Ana Pérez López</button><button>Persona muy amable</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="0"><p class="preg">¿Qué distingue al actor primario?</p>
+    <button>Inicia buscando un objetivo</button><button>Siempre mantiene el servidor</button><button>Programa todas las pantallas</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="0"><p class="preg">El banco que autoriza un pago es…</p>
+    <button>Actor secundario del sistema</button><button>Caso interno del sistema</button><button>Dato guardado del sistema</button><div class="fb"></div></div>
+
+  <div class="fuente"><strong>Fuente primaria recomendada:</strong>
+    <a href="https://www.omg.org/spec/UML/2.5.1/About-UML" target="_blank" rel="noopener">OMG — UML 2.5.1</a>,
+    especificación oficial que define actores y casos de uso.</div>
+  <div class="nota">📌 <strong>¿Dudas, Gael?</strong> Pregúntame. Truco: actor = <strong>rol externo</strong>;
+    primario busca el objetivo, secundario ayuda. Consulta el <a href="../reference/glosario-analisis.html">glosario</a>.</div>
+
+  <p class="migaja"><a href="0014-analisis-requerimientos.html">← Lección 14: Requerimientos</a> ·
+    <a href="../index.html">Índice</a> · <a href="0016-analisis-casos-de-uso.html">Lección 16: Casos de uso →</a></p>
+</main>
+<footer class="sitio">Lección 15 · Análisis de sistemas — Actores</footer><script src="../assets/quiz.js"></script>
+</body></html>
+
