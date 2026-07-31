@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingeniería de software · Ciclo de vida — Lección 18</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio"><div class="contenedor">
+  <h1>Ciclo de vida del software</h1>
+  <p>Ingeniería de software · Lección 18 — ordenar el trabajo desde una necesidad hasta el retiro del sistema</p>
+</div></header>
+
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · Ingeniería de software · Ciclo de vida</p>
+
+  <p>Un sistema no empieza al programar ni termina al publicarse. Su <strong>ciclo de vida</strong> reúne las
+  actividades necesarias para concebirlo, construirlo, usarlo, mantenerlo y retirarlo. La norma
+  <a href="https://www.iso.org/standard/90219.html" target="_blank" rel="noopener">ISO/IEC/IEEE 12207:2026</a>
+  abarca precisamente desde la concepción hasta la operación, el soporte y el retiro.</p>
+
+  <div class="nota"><strong>Idea central:</strong> el ciclo de vida responde <strong>qué trabajos deben
+  atenderse</strong>. El modelo de desarrollo —tema de la siguiente lección— responde <strong>cómo se ordenan
+  y repiten</strong> esos trabajos.</div>
+
+  <h2>Las etapas y su pregunta principal</h2>
+  <table>
+    <tr><th>Etapa</th><th>Pregunta</th><th>Resultado típico</th></tr>
+    <tr><td><strong>1. Planificación</strong></td><td>¿Conviene y podemos hacerlo?</td><td>Alcance, viabilidad, recursos, riesgos y plan.</td></tr>
+    <tr><td><strong>2. Análisis</strong></td><td>¿Qué necesitan los interesados?</td><td>Requerimientos y criterios de aceptación.</td></tr>
+    <tr><td><strong>3. Diseño</strong></td><td>¿Cómo se organizará la solución?</td><td>Arquitectura, datos, interfaces y componentes.</td></tr>
+    <tr><td><strong>4. Desarrollo</strong></td><td>¿Cómo convertimos el diseño en software?</td><td>Código, base de datos y módulos integrados.</td></tr>
+    <tr><td><strong>5. Pruebas</strong></td><td>¿Cumple lo especificado y resuelve la necesidad?</td><td>Evidencia de pruebas y defectos corregidos.</td></tr>
+    <tr><td><strong>6. Despliegue</strong></td><td>¿Cómo llega a sus usuarios?</td><td>Versión instalada, datos migrados y usuarios preparados.</td></tr>
+    <tr><td><strong>7. Operación y mantenimiento</strong></td><td>¿Cómo seguirá siendo útil y confiable?</td><td>Soporte, correcciones, adaptaciones y mejoras.</td></tr>
+    <tr><td><strong>8. Retiro</strong></td><td>¿Cómo deja de operar sin perder información?</td><td>Datos conservados o migrados y servicio desactivado.</td></tr>
+  </table>
+
+  <p>Los nombres y la cantidad de etapas cambian entre instituciones, pero las responsabilidades permanecen.
+  La guía <a href="https://swehb.nasa.gov/spaces/7150/pages/16449735/SWE-019%2B-%2BSoftware%2BLife%2BCycle"
+  target="_blank" rel="noopener">SWE-019 de NASA</a>, por ejemplo, agrupa conceptos y requerimientos en
+  formulación, y diseño, código, pruebas, liberación y mantenimiento en implementación.</p>
+
+  <figure>
+    <svg viewBox="0 0 740 150" role="img" aria-label="Ciclo de vida: planificar, analizar, diseñar, desarrollar, probar, desplegar, mantener y retirar">
+      <defs><marker id="flecha18" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#9c3567"/></marker></defs>
+      <style>.c18{fill:#fff;stroke:#6f1d46;stroke-width:2}.t18{font:12px system-ui,sans-serif;fill:#2b2b2b;text-anchor:middle}.f18{stroke:#9c3567;stroke-width:2;marker-end:url(#flecha18)}</style>
+      <line x1="94" y1="58" x2="116" y2="58" class="f18"/><line x1="184" y1="58" x2="206" y2="58" class="f18"/>
+      <line x1="274" y1="58" x2="296" y2="58" class="f18"/><line x1="364" y1="58" x2="386" y2="58" class="f18"/>
+      <line x1="454" y1="58" x2="476" y2="58" class="f18"/><line x1="544" y1="58" x2="566" y2="58" class="f18"/>
+      <line x1="634" y1="58" x2="656" y2="58" class="f18"/>
+      <rect x="8" y="36" width="86" height="44" rx="8" class="c18"/><text x="51" y="62" class="t18">Planificar</text>
+      <rect x="116" y="36" width="68" height="44" rx="8" class="c18"/><text x="150" y="62" class="t18">Analizar</text>
+      <rect x="206" y="36" width="68" height="44" rx="8" class="c18"/><text x="240" y="62" class="t18">Diseñar</text>
+      <rect x="296" y="36" width="68" height="44" rx="8" class="c18"/><text x="330" y="62" class="t18">Construir</text>
+      <rect x="386" y="36" width="68" height="44" rx="8" class="c18"/><text x="420" y="62" class="t18">Probar</text>
+      <rect x="476" y="36" width="68" height="44" rx="8" class="c18"/><text x="510" y="62" class="t18">Desplegar</text>
+      <rect x="566" y="36" width="68" height="44" rx="8" class="c18"/><text x="600" y="62" class="t18">Mantener</text>
+      <rect x="656" y="36" width="68" height="44" rx="8" class="c18"/><text x="690" y="62" class="t18">Retirar</text>
+      <path d="M600,85 C600,132 240,132 240,85" fill="none" stroke="#9c3567" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#flecha18)"/>
+      <text x="420" y="143" class="t18">La operación produce cambios: se vuelve a analizar, diseñar, construir y probar.</text>
+    </svg>
+    <figcaption>Es un mapa de responsabilidades, no una obligación de avanzar una sola vez y en línea recta.</figcaption>
+  </figure>
+
+  <h2>Un mismo caso a través del ciclo</h2>
+  <table>
+    <tr><th>Portal de inscripciones</th><th>Decisión o actividad</th></tr>
+    <tr><td>Planificación</td><td>Se define que la primera versión cubrirá altas y bajas de materias.</td></tr>
+    <tr><td>Análisis</td><td>Se levantan reglas de cupo, horarios, pagos y actores.</td></tr>
+    <tr><td>Diseño</td><td>Se modelan módulos, tablas, pantallas e integración con Control escolar.</td></tr>
+    <tr><td>Desarrollo</td><td>Se programan y conectan consulta, inscripción y comprobante.</td></tr>
+    <tr><td>Pruebas</td><td>Se comprueban cupo lleno, choque de horario y operación concurrente.</td></tr>
+    <tr><td>Despliegue</td><td>Se migra el catálogo, se configura el servidor y se libera la versión.</td></tr>
+    <tr><td>Mantenimiento</td><td>Se corrigen fallos y se adapta el sistema a un nuevo reglamento.</td></tr>
+    <tr><td>Retiro</td><td>Se migran historiales al reemplazo y se conserva la evidencia necesaria.</td></tr>
+  </table>
+
+  <h2>Verificación y validación</h2>
+  <p>Las pruebas no deben esperar hasta el final. En cada etapa se revisa su resultado: requerimientos claros,
+  diseño coherente, código revisado y comportamiento probado. Dos preguntas ayudan a no confundir objetivos:</p>
+  <ul>
+    <li><strong>Verificación:</strong> ¿construimos el producto de acuerdo con sus especificaciones?</li>
+    <li><strong>Validación:</strong> ¿construimos el producto que realmente necesitan los usuarios?</li>
+  </ul>
+  <div class="nota"><strong>Ejemplo:</strong> el portal puede verificar correctamente la regla escrita de
+  bloquear toda inscripción a las 20:00, pero fallar la validación si Control escolar necesitaba permitir
+  excepciones autorizadas. Cumplir una especificación equivocada no resuelve la necesidad.</div>
+
+  <h2>Errores típicos de examen</h2>
+  <ul>
+    <li><strong>Confundir etapa con modelo:</strong> “pruebas” es una actividad; “cascada” es una forma de organizar actividades.</li>
+    <li><strong>Creer que desplegar es terminar:</strong> durante la operación aparecen fallos, cambios y mejoras.</li>
+    <li><strong>Reducir mantenimiento a reparar:</strong> también adapta el software y añade mejoras controladas.</li>
+    <li><strong>Olvidar el retiro:</strong> desactivar sin migrar o conservar datos puede causar pérdidas.</li>
+  </ul>
+
+  <h2>Comprueba lo que aprendiste</h2>
+  <div class="quiz" data-correcta="1"><p class="preg">¿Qué actividad pertenece principalmente al análisis?</p>
+    <button>Programar los módulos finales</button><button>Definir las necesidades comprobables</button><button>Instalar la versión aprobada</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="2"><p class="preg">¿Cuál es una tarea de mantenimiento?</p>
+    <button>Dibujar interfaces antes del desarrollo</button><button>Aprobar requisitos antes del diseño</button><button>Corregir fallos después del despliegue</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="0"><p class="preg">La verificación busca principalmente…</p>
+    <button>Cumplir las especificaciones definidas</button><button>Descubrir las necesidades reales</button><button>Elegir los objetivos comerciales</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="1"><p class="preg">En un ciclo de vida, las etapas…</p>
+    <button>Ocurren exactamente una sola vez</button><button>Pueden repetirse durante el proyecto</button><button>Terminan siempre antes del despliegue</button><div class="fb"></div></div>
+
+  <div class="fuente"><strong>Fuentes primarias recomendadas:</strong>
+    <a href="https://www.iso.org/standard/90219.html" target="_blank" rel="noopener">ISO/IEC/IEEE 12207:2026</a> ·
+    <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/topics" target="_blank" rel="noopener">IEEE Computer Society — SWEBOK v4, capítulo 10</a> ·
+    <a href="https://swehb.nasa.gov/spaces/7150/pages/16449735/SWE-019%2B-%2BSoftware%2BLife%2BCycle" target="_blank" rel="noopener">NASA SWE-019</a>.</div>
+
+  <div class="nota">📌 <strong>¿Dudas, Gael?</strong> Pregúntame. Para recordar el recorrido:
+  <strong>planear → entender → diseñar → construir → comprobar → entregar → mantener → retirar</strong>.
+  Repásalo en el <a href="../reference/glosario-ingenieria-software.html">glosario de Ingeniería de software</a>.</div>
+
+  <p class="migaja"><a href="0017-analisis-levantamiento.html">← Lección 17: Levantamiento</a> ·
+    <a href="../index.html">Índice</a> · <a href="0019-is-modelos-desarrollo.html">Lección 19: Modelos →</a></p>
+</main>
+<footer class="sitio">Lección 18 · Ingeniería de software — Ciclo de vida</footer>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glosario de Ingeniería de software</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio"><div class="contenedor">
+  <h1>Glosario de Ingeniería de software</h1>
+  <p>Hoja de repaso · ciclo de vida, modelos de desarrollo y documentación</p>
+</div></header>
+
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · Glosario de Ingeniería de software</p>
+
+  <h2>Ciclo de vida</h2>
+  <table>
+    <tr><th>Etapa</th><th>Pregunta clave</th><th>Resultado típico</th></tr>
+    <tr><td><strong>Planificación</strong></td><td>¿Conviene y podemos hacerlo?</td><td>Alcance, viabilidad, riesgos y plan.</td></tr>
+    <tr><td><strong>Análisis</strong></td><td>¿Qué se necesita?</td><td>Requerimientos verificables.</td></tr>
+    <tr><td><strong>Diseño</strong></td><td>¿Cómo se organizará?</td><td>Arquitectura, datos e interfaces.</td></tr>
+    <tr><td><strong>Desarrollo</strong></td><td>¿Cómo se construye?</td><td>Código y módulos integrados.</td></tr>
+    <tr><td><strong>Pruebas</strong></td><td>¿Cumple y resuelve?</td><td>Evidencia y defectos encontrados.</td></tr>
+    <tr><td><strong>Despliegue</strong></td><td>¿Cómo llega al uso?</td><td>Versión instalada y datos migrados.</td></tr>
+    <tr><td><strong>Mantenimiento</strong></td><td>¿Cómo conserva su utilidad?</td><td>Correcciones, adaptaciones y mejoras.</td></tr>
+    <tr><td><strong>Retiro</strong></td><td>¿Cómo deja de operar?</td><td>Datos conservados o migrados.</td></tr>
+  </table>
+
+  <div class="nota"><strong>Recorrido:</strong> planear → entender → diseñar → construir → comprobar →
+  entregar → mantener → retirar. Las etapas pueden solaparse y repetirse.</div>
+
+  <table>
+    <tr><th>Término</th><th>Definición corta</th></tr>
+    <tr><td><strong>Ciclo de vida</strong></td><td>Conjunto de actividades desde la concepción hasta el retiro del software.</td></tr>
+    <tr><td><strong>Verificación</strong></td><td>Comprobar que el producto cumple sus especificaciones.</td></tr>
+    <tr><td><strong>Validación</strong></td><td>Comprobar que el producto satisface la necesidad real.</td></tr>
+    <tr><td><strong>Puerta / gate</strong></td><td>Criterio o revisión que autoriza pasar a otra fase.</td></tr>
+  </table>
+
+  <h2>Modelos de desarrollo</h2>
+  <table>
+    <tr><th>Modelo</th><th>Clave</th><th>Mejor ajuste</th><th>Riesgo</th></tr>
+    <tr><td><strong>Cascada</strong></td><td>Fases secuenciales.</td><td>Requisitos estables y revisiones formales.</td><td>Retroalimentación tardía.</td></tr>
+    <tr><td><strong>Incremental</strong></td><td>Entregas que añaden funciones.</td><td>Valor temprano y producto divisible.</td><td>Integración difícil sin arquitectura.</td></tr>
+    <tr><td><strong>Espiral</strong></td><td>Vueltas dirigidas por riesgos.</td><td>Alta incertidumbre o costo de fallo.</td><td>Gestión compleja.</td></tr>
+    <tr><td><strong>Ágil</strong></td><td>Iteraciones, colaboración y adaptación.</td><td>Cambios frecuentes y usuarios disponibles.</td><td>Improvisación si falta disciplina.</td></tr>
+  </table>
+
+  <div class="nota"><strong>Mnemónico:</strong> cascada = fases · incremental = entregas · espiral = riesgos ·
+  ágil = retroalimentación. Ningún modelo es el mejor para todos los proyectos.</div>
+
+  <table>
+    <tr><th>Término</th><th>Definición corta</th></tr>
+    <tr><td><strong>Iteración</strong></td><td>Repetición que revisa o mejora algo ya construido.</td></tr>
+    <tr><td><strong>Incremento</strong></td><td>Entrega que añade capacidad utilizable al producto.</td></tr>
+    <tr><td><strong>Prototipo</strong></td><td>Versión limitada creada para aprender o reducir incertidumbre.</td></tr>
+    <tr><td><strong>Riesgo</strong></td><td>Evento incierto que puede afectar objetivos, costo, tiempo o calidad.</td></tr>
+  </table>
+
+  <h2>Documentación</h2>
+  <table>
+    <tr><th>Elemento</th><th>Para qué sirve</th></tr>
+    <tr><td><strong>Plan del proyecto</strong></td><td>Organiza alcance, responsables, tiempos, recursos y riesgos.</td></tr>
+    <tr><td><strong>Especificación de requerimientos</strong></td><td>Define comportamientos, cualidades y restricciones verificables.</td></tr>
+    <tr><td><strong>Descripción del diseño</strong></td><td>Explica la organización técnica y sus decisiones.</td></tr>
+    <tr><td><strong>Plan / caso de prueba</strong></td><td>Define qué comprobar, cómo hacerlo y qué resultado esperar.</td></tr>
+    <tr><td><strong>Reporte de prueba</strong></td><td>Registra ejecución, resultados, evidencia y defectos.</td></tr>
+    <tr><td><strong>Manual de usuario</strong></td><td>Guía las tareas de quien usa el sistema.</td></tr>
+    <tr><td><strong>Guía de operación</strong></td><td>Explica instalación, configuración, vigilancia y recuperación.</td></tr>
+    <tr><td><strong>Registro de cambios</strong></td><td>Indica qué cambió, por qué y en cuál versión.</td></tr>
+  </table>
+
+  <table>
+    <tr><th>Término</th><th>Definición corta</th></tr>
+    <tr><td><strong>Trazabilidad</strong></td><td>Rastro que conecta necesidad, requisito, solución, prueba y evidencia.</td></tr>
+    <tr><td><strong>Versión</strong></td><td>Identificación de un estado específico del producto o documento.</td></tr>
+    <tr><td><strong>Línea base</strong></td><td>Versión revisada y aprobada que sirve como referencia para cambios.</td></tr>
+    <tr><td><strong>Control de cambios</strong></td><td>Proceso de solicitar, analizar, aprobar, aplicar y registrar modificaciones.</td></tr>
+  </table>
+
+  <div class="nota"><strong>Documento útil:</strong> tiene propósito, audiencia, responsable, versión, fecha,
+  estado, vínculos y contenido vigente. Más páginas no significan mejor documentación.</div>
+
+  <div class="fuente"><strong>Fuentes:</strong>
+    <a href="https://www.iso.org/standard/90219.html" target="_blank" rel="noopener">ISO/IEC/IEEE 12207:2026</a> ·
+    <a href="https://www.iso.org/standard/74909.html" target="_blank" rel="noopener">ISO/IEC/IEEE 15289:2019</a> ·
+    <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/topics" target="_blank" rel="noopener">IEEE SWEBOK v4</a> ·
+    <a href="https://swehb.nasa.gov/spaces/7150/pages/16449735/SWE-019%2B-%2BSoftware%2BLife%2BCycle" target="_blank" rel="noopener">NASA SWE-019</a>.</div>
+
+  <p class="migaja"><a href="../index.html">← Índice</a> ·
+    <a href="../lessons/0018-is-ciclo-de-vida.html">18: Ciclo de vida</a> ·
+    <a href="../lessons/0019-is-modelos-desarrollo.html">19: Modelos</a> ·
+    <a href="../lessons/0020-is-documentacion.html">20: Documentación</a></p>
+</main>
+<footer class="sitio">Glosario de Ingeniería de software</footer>
+</body>
+</html>

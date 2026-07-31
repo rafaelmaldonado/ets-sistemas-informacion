@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingeniería de software · Modelos de desarrollo — Lección 19</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio"><div class="contenedor">
+  <h1>Modelos de desarrollo</h1>
+  <p>Ingeniería de software · Lección 19 — elegir cómo ordenar entregas, cambios y riesgos</p>
+</div></header>
+
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · Ingeniería de software · Modelos de desarrollo</p>
+
+  <p>La <a href="0018-is-ciclo-de-vida.html">lección anterior</a> presentó las actividades del ciclo de vida.
+  Un <strong>modelo de desarrollo</strong> organiza esas actividades: decide cuándo se realizan, cuándo se
+  repiten y cuándo se entrega software. No cambia la meta —producir un sistema útil y confiable—, pero sí la
+  forma de controlar el trabajo.</p>
+
+  <div class="nota"><strong>Idea central:</strong> no existe un modelo mejor para todos los proyectos.
+  Se elige según estabilidad de los requerimientos, necesidad de entregas tempranas, riesgos, regulación,
+  tamaño del equipo y disponibilidad de los usuarios.</div>
+
+  <h2>Cuatro modelos que debes distinguir</h2>
+  <table>
+    <tr><th>Modelo</th><th>Flujo básico</th><th>Conviene cuando…</th><th>Riesgo principal</th></tr>
+    <tr><td><strong>Cascada</strong></td><td>Las fases avanzan principalmente en secuencia.</td><td>Los requerimientos son conocidos y los cambios son pocos o formales.</td><td>Descubrir tarde que se entendió mal la necesidad.</td></tr>
+    <tr><td><strong>Incremental</strong></td><td>Cada entrega añade funciones utilizables.</td><td>Se puede dividir el producto y urge obtener valor temprano.</td><td>Una arquitectura débil dificulta integrar los incrementos.</td></tr>
+    <tr><td><strong>Espiral</strong></td><td>Cada vuelta analiza riesgos y construye una solución mayor.</td><td>Hay alta incertidumbre, tecnología nueva o consecuencias graves.</td><td>Exige experiencia para identificar y controlar riesgos.</td></tr>
+    <tr><td><strong>Ágil</strong></td><td>Iteraciones cortas, entregas frecuentes y retroalimentación.</td><td>Las prioridades cambian y usuarios y equipo colaboran con frecuencia.</td><td>Sin disciplina, puede perderse visión, calidad o trazabilidad.</td></tr>
+  </table>
+
+  <p>La <a href="https://swehb.nasa.gov/spaces/7150/pages/16449735/SWE-019%2B-%2BSoftware%2BLife%2BCycle"
+  target="_blank" rel="noopener">guía de ciclo de vida de NASA</a> compara cascada, incremental y otros
+  modelos, y recalca que cada uno tiene fortalezas y debilidades: la selección pertenece al proyecto.</p>
+
+  <h2>1. Cascada: terminar una fase antes de avanzar</h2>
+  <p>En cascada se especifican requerimientos, se diseña, se construye, se prueba y se mantiene en orden
+  principalmente secuencial. Cada fase produce resultados que se revisan antes de cruzar una “puerta” hacia
+  la siguiente. Facilita planear y auditar, pero un cambio tardío puede obligar a rehacer varios resultados.</p>
+
+  <div class="nota"><strong>No significa “prohibido corregir”.</strong> Puede haber revisiones y control de
+  cambios; la diferencia es que el modelo <strong>desalienta volver continuamente</strong> a fases cerradas.
+  Funciona mejor cuando el problema está bien entendido.</div>
+
+  <h2>2. Incremental: entregar el sistema por partes útiles</h2>
+  <p>El producto se divide en <strong>incrementos</strong>. Cada uno atraviesa análisis, diseño, construcción y
+  pruebas, y agrega capacidad a lo ya entregado:</p>
+  <ol>
+    <li>Incremento 1: consultar oferta y horarios.</li>
+    <li>Incremento 2: inscribir y dar de baja materias.</li>
+    <li>Incremento 3: pagar y descargar comprobantes.</li>
+  </ol>
+  <p>Los usuarios obtienen valor antes y su experiencia orienta prioridades. A cambio, las interfaces entre
+  módulos y la arquitectura general deben cuidarse desde el principio.</p>
+
+  <h2>Iterativo no es exactamente incremental</h2>
+  <table>
+    <tr><th>Idea</th><th>Qué cambia</th><th>Ejemplo</th></tr>
+    <tr><td><strong>Iterar</strong></td><td>Se mejora algo ya construido.</td><td>La búsqueda de materias pasa de básica a más clara y rápida.</td></tr>
+    <tr><td><strong>Incrementar</strong></td><td>Se añade una capacidad nueva.</td><td>Al portal de consulta se agrega la inscripción.</td></tr>
+  </table>
+  <p>Un proyecto puede hacer ambas cosas: en cada entrega añade funciones y mejora las anteriores.</p>
+
+  <h2>3. Espiral: atacar primero los riesgos</h2>
+  <p>En cada vuelta de la espiral se realizan cuatro movimientos:</p>
+  <ol>
+    <li><strong>Definir objetivos y alternativas.</strong></li>
+    <li><strong>Identificar y reducir riesgos.</strong></li>
+    <li><strong>Desarrollar y verificar una solución.</strong></li>
+    <li><strong>Evaluar resultados y planear la siguiente vuelta.</strong></li>
+  </ol>
+  <p>Si el portal debe soportar diez mil inscripciones simultáneas, el equipo puede probar primero un prototipo
+  de carga. Así aprende sobre el riesgo crítico antes de construir todas las pantallas. El modelo fue formulado
+  por Barry Boehm en <em>A Spiral Model of Software Development and Enhancement</em> (IEEE, 1988).</p>
+
+  <h2>4. Ágil: aprender mediante entregas y colaboración</h2>
+  <p>“Ágil” es una familia de enfoques, no una sola receta. Favorece software funcionando, colaboración con el
+  cliente y respuesta al cambio. El <a href="https://agilemanifesto.org/iso/es/manifesto.html" target="_blank"
+  rel="noopener">Manifiesto Ágil</a> no dice que planes, procesos, contratos o documentación carezcan de
+  valor; dice que, frente a ellos, se valora más la interacción, el producto útil y la adaptación.</p>
+
+  <div class="nota"><strong>Error típico:</strong> ágil no significa improvisar, omitir pruebas ni dejar de
+  documentar. Significa trabajar en ciclos cortos, revisar prioridades y conservar solo la documentación que
+  ayuda a construir, operar o comprobar el producto.</div>
+
+  <h2>¿Y el prototipado?</h2>
+  <p>Un <strong>prototipo</strong> es una versión limitada para aprender: aclara una interfaz, valida una idea o
+  reduce un riesgo. Puede desecharse o evolucionar, y puede utilizarse dentro de cascada, espiral, incremental
+  o ágil. Por eso conviene verlo como una estrategia compatible con varios modelos, no como sustituto automático
+  de todas las actividades del ciclo.</p>
+
+  <h2>Elige con evidencia</h2>
+  <table>
+    <tr><th>Situación</th><th>Elección razonable</th><th>Razón</th></tr>
+    <tr><td>Sistema pequeño con reglas legales estables y aprobación formal por fase.</td><td>Cascada o cascada modificada.</td><td>Favorece hitos y trazabilidad formal.</td></tr>
+    <tr><td>Portal que debe entregar primero consulta y después pagos.</td><td>Incremental.</td><td>Cada parte genera valor utilizable.</td></tr>
+    <tr><td>Sistema crítico con tecnología desconocida y alto costo de fallo.</td><td>Espiral.</td><td>El riesgo dirige cada vuelta.</td></tr>
+    <tr><td>Producto cuyas prioridades cambian con comentarios semanales.</td><td>Enfoque ágil.</td><td>Facilita adaptar entregas frecuentes.</td></tr>
+  </table>
+
+  <h2>Comprueba lo que aprendiste</h2>
+  <div class="quiz" data-correcta="2"><p class="preg">Con requisitos estables y revisiones formales conviene…</p>
+    <button>Un enfoque ágil adaptable</button><button>Un modelo espiral riesgoso</button><button>Un modelo cascada secuencial</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="1"><p class="preg">Para entregar primero funciones utilizables conviene…</p>
+    <button>Un modelo cascada completo</button><button>Un modelo incremental progresivo</button><button>Un retiro planificado temprano</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="0"><p class="preg">Con incertidumbre técnica y alto riesgo conviene…</p>
+    <button>Un modelo espiral dirigido</button><button>Un modelo cascada rígido</button><button>Un despliegue directo completo</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="2"><p class="preg">Un enfoque ágil busca principalmente…</p>
+    <button>Eliminar todos los documentos</button><button>Evitar cualquier plan inicial</button><button>Adaptar entregas con retroalimentación</button><div class="fb"></div></div>
+
+  <div class="fuente"><strong>Fuentes primarias recomendadas:</strong>
+    <a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering/topics" target="_blank" rel="noopener">IEEE Computer Society — SWEBOK v4, capítulo 10</a> ·
+    <a href="https://swehb.nasa.gov/spaces/7150/pages/16449735/SWE-019%2B-%2BSoftware%2BLife%2BCycle" target="_blank" rel="noopener">NASA SWE-019</a> ·
+    <a href="https://agilemanifesto.org/iso/es/manifesto.html" target="_blank" rel="noopener">Manifiesto Ágil</a>.</div>
+
+  <div class="nota">📌 <strong>¿Dudas, Gael?</strong> Pregúntame. Mnemónico de examen:
+  <strong>cascada = fases · incremental = entregas · espiral = riesgos · ágil = retroalimentación</strong>.
+  Repasa la comparación en el <a href="../reference/glosario-ingenieria-software.html">glosario</a>.</div>
+
+  <p class="migaja"><a href="0018-is-ciclo-de-vida.html">← Lección 18: Ciclo de vida</a> ·
+    <a href="../index.html">Índice</a> · <a href="0020-is-documentacion.html">Lección 20: Documentación →</a></p>
+</main>
+<footer class="sitio">Lección 19 · Ingeniería de software — Modelos de desarrollo</footer>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

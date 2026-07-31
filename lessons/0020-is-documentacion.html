@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingeniería de software · Documentación — Lección 20</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="sitio"><div class="contenedor">
+  <h1>Documentación de software</h1>
+  <p>Ingeniería de software · Lección 20 — conservar decisiones y evidencia útil durante todo el ciclo</p>
+</div></header>
+
+<main class="contenedor">
+  <p class="migaja"><a href="../index.html">← Índice</a> · Ingeniería de software · Documentación</p>
+
+  <p>La <strong>documentación</strong> es la información registrada que permite entender, construir, probar,
+  usar, operar y modificar un sistema. No es un informe decorativo al final: aparece durante todo el
+  <a href="0018-is-ciclo-de-vida.html">ciclo de vida</a> y sirve a personas con preguntas diferentes.</p>
+
+  <div class="nota"><strong>Idea central:</strong> documentar no significa producir muchas páginas.
+  Significa conservar la información <strong>necesaria, correcta, localizable, versionada y actualizada</strong>
+  para tomar decisiones o realizar una tarea sin depender de la memoria de una persona.</div>
+
+  <p>La norma <a href="https://www.iso.org/standard/74909.html" target="_blank" rel="noopener">ISO/IEC/IEEE
+  15289:2019</a> define el propósito y contenido de elementos de información del ciclo de vida. Esto incluye
+  tipos como políticas, planes, procedimientos, reportes, registros, descripciones y especificaciones.</p>
+
+  <h2>Documentos según la pregunta que responden</h2>
+  <table>
+    <tr><th>Documento o registro</th><th>Pregunta que responde</th><th>Usuario principal</th></tr>
+    <tr><td><strong>Plan del proyecto</strong></td><td>¿Qué se hará, quién, cuándo, con qué recursos y riesgos?</td><td>Equipo y responsables.</td></tr>
+    <tr><td><strong>Especificación de requerimientos</strong></td><td>¿Qué debe hacer y qué restricciones debe cumplir?</td><td>Cliente, analistas, desarrollo y pruebas.</td></tr>
+    <tr><td><strong>Descripción del diseño</strong></td><td>¿Cómo se organiza la solución y por qué?</td><td>Desarrollo y mantenimiento.</td></tr>
+    <tr><td><strong>Diccionario de datos</strong></td><td>¿Qué significa cada dato y qué reglas tiene?</td><td>Análisis, bases de datos y desarrollo.</td></tr>
+    <tr><td><strong>Plan y casos de prueba</strong></td><td>¿Qué se probará, cómo y con qué resultado esperado?</td><td>Pruebas y responsables de aceptación.</td></tr>
+    <tr><td><strong>Reporte de pruebas</strong></td><td>¿Qué se ejecutó, qué pasó y qué defectos quedan?</td><td>Equipo y quien autoriza la entrega.</td></tr>
+    <tr><td><strong>Manual de usuario</strong></td><td>¿Cómo realiza sus tareas la persona usuaria?</td><td>Usuarios y soporte.</td></tr>
+    <tr><td><strong>Guía de operación</strong></td><td>¿Cómo instalar, configurar, vigilar y recuperar el servicio?</td><td>Operación y soporte técnico.</td></tr>
+    <tr><td><strong>Registro de cambios</strong></td><td>¿Qué cambió, por qué, quién lo aprobó y en qué versión?</td><td>Todo el equipo.</td></tr>
+  </table>
+
+  <p>El <a href="https://swehb.nasa.gov/spaces/SWEHBVB/pages/32604351/7.18%2B-%2BDocumentation%2BGuidance"
+  target="_blank" rel="noopener">manual de ingeniería de software de NASA</a> incluye, entre otros, una
+  especificación de requerimientos (SRS), descripción del diseño, plan y reporte de pruebas, manual de usuario
+  y descripción de versión. No todos los proyectos necesitan documentos separados con esos nombres: el
+  contenido puede combinarse o adaptarse al tamaño y riesgo del trabajo.</p>
+
+  <h2>Un ejemplo que conecta las lecciones</h2>
+  <table>
+    <tr><th>Información del portal</th><th>Dónde se registra</th><th>Qué permite comprobar</th></tr>
+    <tr><td>«Bloquear la inscripción cuando no haya cupo».</td><td>Requerimiento RF-07.</td><td>Qué comportamiento se espera.</td></tr>
+    <tr><td>Tablas Alumno, Grupo e Inscripción y sus relaciones.</td><td>Modelo y diccionario de datos.</td><td>Cómo se almacenará la información.</td></tr>
+    <tr><td>Intentar inscribir un grupo con cero lugares.</td><td>Caso de prueba CP-12.</td><td>Cómo se verificará RF-07.</td></tr>
+    <tr><td>Resultado: operación rechazada y mensaje correcto.</td><td>Reporte de prueba RP-03.</td><td>Qué evidencia produjo la ejecución.</td></tr>
+    <tr><td>Se corrigió el cálculo de lugares en versión 1.2.</td><td>Registro de cambios.</td><td>Qué versión contiene la corrección.</td></tr>
+  </table>
+
+  <h2>Trazabilidad: seguir el rastro</h2>
+  <p>La <strong>trazabilidad</strong> conecta una necesidad con su diseño, código, prueba y cambio. Ayuda a
+  detectar requerimientos sin prueba, pruebas sin propósito y cambios que afectan partes olvidadas.</p>
+
+  <table>
+    <tr><th>Requisito</th><th>Diseño</th><th>Prueba</th><th>Estado</th></tr>
+    <tr><td>RF-07: impedir inscripción sin cupo</td><td>Regla INS-04</td><td>CP-12</td><td>Aprobado en v1.2</td></tr>
+    <tr><td>RNF-03: responder en 2 segundos</td><td>Caché ARQ-02</td><td>CP-21</td><td>Pendiente de carga</td></tr>
+  </table>
+
+  <div class="nota"><strong>Cadena mínima:</strong> necesidad → requerimiento → solución → prueba → evidencia.
+  Si se modifica RF-07, sus enlaces indican qué diseño y qué prueba deben revisarse.</div>
+
+  <h2>Qué hace útil a un documento</h2>
+  <ul>
+    <li><strong>Propósito y audiencia:</strong> explica para quién existe y qué tarea permite realizar.</li>
+    <li><strong>Identificación:</strong> muestra título, responsable, versión, fecha y estado de aprobación.</li>
+    <li><strong>Claridad:</strong> usa términos consistentes con los glosarios, ejemplos y diagramas necesarios.</li>
+    <li><strong>Trazabilidad:</strong> enlaza fuentes, decisiones, requerimientos, pruebas y cambios relacionados.</li>
+    <li><strong>Mantenimiento:</strong> cambia junto con el sistema; una guía obsoleta puede ser peor que ninguna.</li>
+    <li><strong>Accesibilidad:</strong> está en un lugar conocido, legible y disponible para quien la necesita.</li>
+  </ul>
+
+  <h2>Control de versiones y cambios</h2>
+  <ol>
+    <li>Se solicita un cambio y se explica su motivo.</li>
+    <li>Se analiza el impacto en requerimientos, diseño, datos, pruebas y manuales.</li>
+    <li>Una persona autorizada aprueba, rechaza o pospone el cambio.</li>
+    <li>Se actualizan producto y documentos relacionados.</li>
+    <li>Se registra en qué versión quedó y con qué evidencia se comprobó.</li>
+  </ol>
+  <p>Sin identificación de versión, dos documentos correctos en momentos distintos pueden contradecirse y el
+  equipo no sabrá cuál guía la entrega actual.</p>
+
+  <h2>Documentación y modelo de desarrollo</h2>
+  <table>
+    <tr><th>Modelo</th><th>Cómo suele documentar</th></tr>
+    <tr><td><strong>Cascada</strong></td><td>Produce resultados formales por fase y los revisa antes de avanzar.</td></tr>
+    <tr><td><strong>Incremental</strong></td><td>Actualiza especificaciones, pruebas y manuales con cada entrega.</td></tr>
+    <tr><td><strong>Espiral</strong></td><td>Registra objetivos, alternativas, riesgos, prototipos y decisiones de cada vuelta.</td></tr>
+    <tr><td><strong>Ágil</strong></td><td>Conserva documentación suficiente y evolutiva, cercana al software y a sus usuarios.</td></tr>
+  </table>
+  <p>El <a href="https://agilemanifesto.org/iso/es/manifesto.html" target="_blank" rel="noopener">Manifiesto
+  Ágil</a> valora más el software funcionando que la documentación exhaustiva, pero reconoce valor en ambos.
+  El criterio útil no es “documentar o no”, sino <strong>qué información necesita conservar este proyecto</strong>.</p>
+
+  <h2>Práctica: audita un documento</h2>
+  <p>Elige una lección de esta guía como si fuera documentación del curso y responde:</p>
+  <ol>
+    <li>¿Se reconoce su propósito y audiencia?</li>
+    <li>¿Tiene título, tema y vínculos con material relacionado?</li>
+    <li>¿Sus términos coinciden con el glosario?</li>
+    <li>¿Hay una fuente y una forma de comprobar lo aprendido?</li>
+    <li>¿Qué dato quedaría obsoleto si el temario cambiara?</li>
+  </ol>
+
+  <h2>Comprueba lo que aprendiste</h2>
+  <div class="quiz" data-correcta="0"><p class="preg">Una especificación de requerimientos sirve para…</p>
+    <button>Definir necesidades verificables del sistema</button><button>Registrar pruebas ejecutadas del sistema</button><button>Enseñar operaciones cotidianas al usuario</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="1"><p class="preg">Un plan de pruebas explica…</p>
+    <button>Qué cambios fueron ya liberados</button><button>Qué comprobar y cómo hacerlo</button><button>Cómo instalar servidores del sistema</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="2"><p class="preg">Durante el desarrollo, la documentación…</p>
+    <button>Debe escribirse solamente al final</button><button>Debe conservar todas las ideas</button><button>Debe actualizarse junto al producto</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="0"><p class="preg">La trazabilidad permite principalmente…</p>
+    <button>Relacionar requisitos diseños y pruebas</button><button>Decorar reportes para cada entrega</button><button>Eliminar revisiones durante cada cambio</button><div class="fb"></div></div>
+
+  <div class="fuente"><strong>Fuentes primarias recomendadas:</strong>
+    <a href="https://www.iso.org/standard/74909.html" target="_blank" rel="noopener">ISO/IEC/IEEE 15289:2019</a> ·
+    <a href="https://swehb.nasa.gov/spaces/SWEHBVB/pages/32604351/7.18%2B-%2BDocumentation%2BGuidance" target="_blank" rel="noopener">NASA — Documentation Guidance</a> ·
+    <a href="https://agilemanifesto.org/iso/es/manifesto.html" target="_blank" rel="noopener">Manifiesto Ágil</a>.</div>
+
+  <div class="nota">📌 <strong>¿Dudas, Gael?</strong> Pregúntame. Para el examen:
+  <strong>documentar = conservar información útil y vigente</strong>; trazabilidad = seguir el rastro desde la
+  necesidad hasta la evidencia. Repasa los documentos en el
+  <a href="../reference/glosario-ingenieria-software.html">glosario</a>.</div>
+
+  <p class="migaja"><a href="0019-is-modelos-desarrollo.html">← Lección 19: Modelos</a> ·
+    <a href="../index.html">Índice</a> · Ingeniería de software</p>
+</main>
+<footer class="sitio">Lección 20 · Ingeniería de software — Documentación</footer>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

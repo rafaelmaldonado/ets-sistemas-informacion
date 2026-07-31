@@ -28,19 +28,53 @@
     <tr><td><strong>Postcondición</strong></td><td>La inscripción queda guardada.</td></tr>
   </table>
 
+  <h2>Cómo se conectan las partes</h2>
+  <p>La <strong>precondición</strong> no es un paso: ya debe cumplirse cuando inicia el caso. El
+  <strong>flujo principal</strong> narra el camino exitoso. Un <strong>flujo alterno</strong> parte de un paso
+  concreto porque aparece una decisión, una excepción o un error. La <strong>postcondición</strong> describe
+  el estado observable al terminar.</p>
+
+  <table>
+    <tr><th>No escribas</th><th>Problema</th><th>Escribe mejor</th></tr>
+    <tr><td>«Se abre la pantalla azul».</td><td>Decide interfaz demasiado pronto.</td><td>«El sistema solicita la matrícula».</td></tr>
+    <tr><td>«Se ejecuta validarCupo()».</td><td>Describe código interno.</td><td>«El sistema verifica el cupo».</td></tr>
+    <tr><td>«Algo sale mal».</td><td>No permite comprobar el resultado.</td><td>«Sin cupo, informa la causa y no registra».</td></tr>
+  </table>
+
   <div class="nota"><strong>Puente:</strong> cada caso de uso desarrolla uno o más
   <a href="0014-analisis-requerimientos.html">requerimientos funcionales</a>. El diagrama da la vista general;
   la ficha explica el comportamiento sin decidir todavía cómo programarlo.</div>
 
+  <h2>Construye uno en cinco decisiones</h2>
+  <ol>
+    <li><strong>Objetivo:</strong> ¿qué resultado valioso busca el actor?</li>
+    <li><strong>Inicio:</strong> ¿qué condición ya debe ser verdadera?</li>
+    <li><strong>Interacción:</strong> alterna acciones del actor y respuestas del sistema.</li>
+    <li><strong>Variaciones:</strong> enlaza cada alternativa con el paso donde nace: 2a, 3a…</li>
+    <li><strong>Final:</strong> ¿qué cambió y cómo puede verificarse?</li>
+  </ol>
+
+  <h2>Ejercicio de recuperación</h2>
+  <p>Sin mirar la tabla anterior, completa una ficha para <strong>Consultar boleta</strong>. Después compárala
+  con esta solución mínima:</p>
+  <div class="nota"><strong>Actor:</strong> Alumno · <strong>Pre:</strong> sesión iniciada ·
+  <strong>Flujo:</strong> solicita periodo → el sistema recupera calificaciones → muestra boleta ·
+  <strong>Alterno 2a:</strong> no hay calificaciones, informa la situación ·
+  <strong>Post:</strong> la boleta queda disponible para consulta.</div>
+
+  <p>Haz la prueba de trazabilidad: el requerimiento «El alumno consultará su boleta por periodo» debe aparecer
+  cubierto por este caso. Si un requerimiento funcional no tiene caso de uso, o un caso no responde a ningún
+  requerimiento, revisa el análisis.</p>
+
   <h2>Comprueba lo que aprendiste</h2>
-  <div class="quiz" data-correcta="0"><p class="preg">¿Cuál es un buen nombre de caso de uso?</p>
-    <button>Registrar una inscripción</button><button>Pantalla color guinda</button><button>Base muy rápida</button><div class="fb"></div></div>
-  <div class="quiz" data-correcta="0"><p class="preg">Una precondición describe una…</p>
-    <button>Situación verdadera antes</button><button>Resultado logrado después</button><button>Error ocurrido durante</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="1"><p class="preg">¿Cuál es un buen nombre de caso de uso?</p>
+    <button>Pantalla color guinda</button><button>Registrar una inscripción</button><button>Base muy rápida</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="2"><p class="preg">Una precondición describe una…</p>
+    <button>Resultado logrado después</button><button>Error ocurrido durante</button><button>Situación verdadera antes</button><div class="fb"></div></div>
   <div class="quiz" data-correcta="0"><p class="preg">El flujo principal representa el…</p>
     <button>Camino normal exitoso</button><button>Diseño físico interno</button><button>Listado completo técnico</button><div class="fb"></div></div>
-  <div class="quiz" data-correcta="0"><p class="preg">¿Cuál puede ser una postcondición?</p>
-    <button>Alumno queda inscrito</button><button>Alumno inicia sesión</button><button>Sistema muestra formulario</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="1"><p class="preg">¿Cuál puede ser una postcondición?</p>
+    <button>Alumno inicia sesión</button><button>Alumno queda inscrito</button><button>Sistema muestra formulario</button><div class="fb"></div></div>
 
   <div class="fuente"><strong>Fuente primaria recomendada:</strong>
     <a href="https://www.omg.org/spec/UML/2.5.1/About-UML" target="_blank" rel="noopener">OMG — UML 2.5.1</a>.
@@ -54,4 +88,3 @@
 </main>
 <footer class="sitio">Lección 16 · Análisis de sistemas — Casos de uso</footer><script src="../assets/quiz.js"></script>
 </body></html>
-

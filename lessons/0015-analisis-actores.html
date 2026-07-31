@@ -31,18 +31,47 @@
     <tr><td>Emitir una boleta</td><td>Control escolar</td><td>Servicio de firma</td></tr>
   </table>
 
+  <h2>El límite decide qué es externo</h2>
+  <p>Un actor no se identifica de manera aislada: depende del <strong>sistema que delimitaste</strong>.
+  Si analizas el portal escolar, el servicio institucional de identidad puede ser externo y actuar como
+  «Servicio de autenticación». Si analizas toda la plataforma institucional, ese servicio podría quedar
+  dentro y dejar de ser actor.</p>
+
+  <table>
+    <tr><th>Candidato</th><th>¿Actor?</th><th>Razón</th></tr>
+    <tr><td>Alumno</td><td>Sí</td><td>Busca consultar o modificar su información.</td></tr>
+    <tr><td>Reloj del sistema</td><td>Sí, a veces</td><td>Inicia el cierre automático de inscripciones.</td></tr>
+    <tr><td>Base de datos del portal</td><td>No</td><td>Es una parte interna de la solución.</td></tr>
+    <tr><td>Formulario de acceso</td><td>No</td><td>Es una interfaz, no un rol externo.</td></tr>
+  </table>
+
   <div class="nota"><strong>Prueba rápida:</strong> si algo está dentro del sistema o no persigue/apoya un
   objetivo externo, no es actor. Una base de datos interna y una pantalla son partes del sistema.</div>
 
+  <h2>Una persona puede desempeñar varios roles</h2>
+  <p>La misma persona puede ser <em>Alumno</em> al inscribirse y <em>Ayudante de laboratorio</em> al registrar
+  equipo. También muchas personas pueden desempeñar el mismo rol. Por eso el nombre del actor describe su
+  <strong>responsabilidad frente al sistema</strong>, no su identidad.</p>
+
+  <h2>Miniinventario: portal de inscripciones</h2>
+  <ol>
+    <li>Define el sistema: «portal que registra inscripciones».</li>
+    <li>Lista objetivos: inscribirse, autorizar grupos, confirmar pagos.</li>
+    <li>Asocia roles: <strong>Alumno</strong>, <strong>Control escolar</strong>, <strong>Banco</strong>.</li>
+    <li>Elimina elementos internos: pantalla, tabla, servidor y botón.</li>
+  </ol>
+  <div class="nota"><strong>Comprueba tu inventario:</strong> cada actor debe estar fuera del límite y
+  participar en al menos un objetivo. Cada objetivo debe tener un actor que lo inicie o reciba su resultado.</div>
+
   <h2>Comprueba lo que aprendiste</h2>
-  <div class="quiz" data-correcta="0"><p class="preg">¿Cuál opción puede ser un actor?</p>
-    <button>La persona que compra</button><button>La pantalla de pago</button><button>El botón para pagar</button><div class="fb"></div></div>
-  <div class="quiz" data-correcta="0"><p class="preg">¿Cuál nombre expresa correctamente un rol?</p>
-    <button>Cliente del comercio</button><button>Ana Pérez López</button><button>Persona muy amable</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="2"><p class="preg">¿Cuál opción puede ser un actor?</p>
+    <button>La pantalla para comprar</button><button>El botón para comprar</button><button>La persona que compra</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="1"><p class="preg">¿Cuál nombre expresa correctamente un rol?</p>
+    <button>Ana Pérez López</button><button>Cliente del comercio</button><button>Persona muy amable</button><div class="fb"></div></div>
   <div class="quiz" data-correcta="0"><p class="preg">¿Qué distingue al actor primario?</p>
     <button>Inicia buscando un objetivo</button><button>Siempre mantiene el servidor</button><button>Programa todas las pantallas</button><div class="fb"></div></div>
-  <div class="quiz" data-correcta="0"><p class="preg">El banco que autoriza un pago es…</p>
-    <button>Actor secundario del sistema</button><button>Caso interno del sistema</button><button>Dato guardado del sistema</button><div class="fb"></div></div>
+  <div class="quiz" data-correcta="2"><p class="preg">El banco que autoriza un pago es…</p>
+    <button>Caso interno del sistema</button><button>Dato guardado del sistema</button><button>Actor secundario del sistema</button><div class="fb"></div></div>
 
   <div class="fuente"><strong>Fuente primaria recomendada:</strong>
     <a href="https://www.omg.org/spec/UML/2.5.1/About-UML" target="_blank" rel="noopener">OMG — UML 2.5.1</a>,
@@ -55,4 +84,3 @@
 </main>
 <footer class="sitio">Lección 15 · Análisis de sistemas — Actores</footer><script src="../assets/quiz.js"></script>
 </body></html>
-

@@ -33,22 +33,55 @@
   <p>Los no funcionales suelen hablar de <strong>rendimiento, seguridad, disponibilidad, facilidad de uso</strong>
   o restricciones técnicas. «Será rápido» no basta: hay que convertirlo en una medida comprobable.</p>
 
+  <h2>Calidad y restricción no son lo mismo</h2>
+  <table>
+    <tr><th>Clase</th><th>Qué expresa</th><th>Ejemplo</th></tr>
+    <tr><td><strong>Funcional</strong></td><td>Servicio o comportamiento.</td><td>El alumno consultará su horario.</td></tr>
+    <tr><td><strong>De calidad</strong></td><td>Qué tan bien debe funcionar.</td><td>El horario cargará en menos de 2 segundos.</td></tr>
+    <tr><td><strong>Restricción</strong></td><td>Límite impuesto a la solución.</td><td>La aplicación deberá operar en los equipos del plantel.</td></tr>
+  </table>
+
+  <p>En muchos cursos, calidad y restricción se agrupan como <em>no funcionales</em>. Lo importante en el
+  examen es explicar <strong>por qué</strong>: una describe una cualidad medible y la otra limita las opciones
+  de diseño. Esta distinción coincide con el
+  <a href="https://cpre.ireb.org/en/downloads-and-resources/glossary" target="_blank" rel="noopener">glosario de IREB</a>.</p>
+
   <div class="nota"><strong>Plantilla mínima:</strong> «El sistema deberá <strong>verbo + resultado</strong>
   [bajo una condición] [con una medida]». Ejemplo: «El sistema deberá bloquear la cuenta después de tres
   intentos fallidos».</div>
 
+  <h2>De una frase vaga a un requisito comprobable</h2>
+  <table>
+    <tr><th>Frase inicial</th><th>Problema</th><th>Versión comprobable</th></tr>
+    <tr><td>«El sistema será rápido».</td><td>No define cuánto.</td><td>El sistema mostrará la boleta en menos de 2 segundos para 500 usuarios simultáneos.</td></tr>
+    <tr><td>«Habrá buena seguridad».</td><td>“Buena” es subjetivo.</td><td>El sistema bloqueará la cuenta durante 15 minutos después de tres intentos fallidos.</td></tr>
+    <tr><td>«Permitirá pagos».</td><td>No dice resultado ni condición.</td><td>El sistema registrará el pago y emitirá un folio cuando el banco lo autorice.</td></tr>
+  </table>
+
+  <h2>Practica con un caso del plantel</h2>
+  <p>Para un sistema de inscripciones, clasifica primero y luego compara:</p>
+  <ol>
+    <li>«El alumno seleccionará una materia con cupo» → <strong>funcional</strong>.</li>
+    <li>«La confirmación aparecerá en menos de 3 segundos» → <strong>calidad</strong>.</li>
+    <li>«El sistema usará la matrícula institucional» → <strong>restricción</strong>.</li>
+  </ol>
+  <div class="nota"><strong>Error típico:</strong> “interfaz”, “base de datos” o “pantalla” no convierten
+  automáticamente una frase en no funcional. Clasifica por lo que exige: <em>comportamiento</em>,
+  <em>calidad</em> o <em>límite</em>.</div>
+
   <h2>Comprueba lo que aprendiste</h2>
-  <div class="quiz" data-correcta="0">
+  <div class="quiz" data-correcta="1">
     <p class="preg">¿Cuál es un requerimiento funcional?</p>
-    <button>El sistema emitirá recibos</button>
     <button>La pantalla será clara</button>
+    <button>El sistema emitirá recibos</button>
     <button>La respuesta tardará segundos</button><div class="fb"></div>
   </div>
-  <div class="quiz" data-correcta="0">
+  <div class="quiz" data-correcta="2">
     <p class="preg">¿Cuál requisito de rendimiento sí puede medirse?</p>
-    <button>Responderá en dos segundos</button>
     <button>Responderá bastante rápido siempre</button>
-    <button>Responderá de forma agradable</button><div class="fb"></div>
+    <button>Responderá de forma agradable</button>
+    <button>Responderá en dos segundos</button>
+    <div class="fb"></div>
   </div>
   <div class="quiz" data-correcta="0">
     <p class="preg">Un requerimiento funcional responde principalmente…</p>
@@ -56,10 +89,10 @@
     <button>Cómo luce el sistema</button>
     <button>Quién programa el sistema</button><div class="fb"></div>
   </div>
-  <div class="quiz" data-correcta="0">
+  <div class="quiz" data-correcta="1">
     <p class="preg">¿Cuál requisito de seguridad es verificable?</p>
-    <button>Bloqueará tras tres intentos</button>
     <button>Tendrá seguridad muy buena</button>
+    <button>Bloqueará tras tres intentos</button>
     <button>Será completamente seguro siempre</button><div class="fb"></div>
   </div>
 
@@ -78,4 +111,3 @@
 <script src="../assets/quiz.js"></script>
 </body>
 </html>
-
